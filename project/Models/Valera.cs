@@ -4,6 +4,8 @@ public class Valera
 
     public Valera() { health = 100; }
 
+    public int Id { get; set; }
+    
     public int Health
     {
         get => health; 
