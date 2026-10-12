@@ -11,5 +11,13 @@ build-job:
 
 test-job:
   stage: test
+  services:
+    - name: postgres:16-alpine
+      alias: postgres
+  variables:
+    POSTGRES_DB: webdotnet
+    POSTGRES_USER: ${CI_REGISTRY_USER}
+    POSTGRES_PASSWORD: ${CI_REGISTRY_PASSWORD}
+    ConnectionStrings__ConnectDB: "Host=postgres;PORT=5432;Database=${POSTGRES_DB};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}"
   script:
     - cd project && dotnet test

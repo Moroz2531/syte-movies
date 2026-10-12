@@ -1,9 +1,8 @@
+using Microsoft.EntityFrameworkCore;
+
 public class AppDbContext : DbContext
 {
-    public DbSet<Valera> Marginals { get; set; }
+    public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) {}
 
-    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-    {
-        optionsBuilder.UseSqlServer("");
-    }
+    public DbSet<Valera> Marginals { get; set; }
 }
