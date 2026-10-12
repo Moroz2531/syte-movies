@@ -19,18 +19,19 @@ migrations-job:
   stage: migrations
   services:
     - name: postgres:16-alpine
+      alias: postgres
   variables:
     POSTGRES_DB: $DB_NAME
     POSTGRES_USER: $DB_USER
     POSTGRES_PASSWORD: $DB_PASSWORD
   before_script:
+    - apk add --no-cache postgresql-client
     - dotnet tool install --global dotnet-ef
+    - export PATH="$PATH:/root/.dotnet/tools"
+    - until pg_isready -h postgres -p 5432 -U "$POSTGRES_USER"; do echo "waiting..."; sleep 2; done
     - export ConnectionStrings__ConnectDB="Host=postgres;Port=5432;Database=$POSTGRES_DB;Username=$POSTGRES_USER;Password=$POSTGRES_PASSWORD"
-    - export PATH="$HOME/.dotnet:$HOME/.dotnet/tools:$PATH"
   script:
     - cd project
-    - dotnet restore && dotnet ef migrations add Valera
-    - dotnet ef database update
-    - psql $ConnectionStrings__ConnectDB
-    - \dt
-    - \d "Marginals"
+    - dotnet restore && dotnet ef database update
+    - PGPASSWORD="$POSTGRES_PASSWORD" psql -h postgres -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c '\dt'
+    - PGPASSWORD="$POSTGRES_PASSWORD" psql -h postgres -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c '\d "Marginals"'
