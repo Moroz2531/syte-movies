@@ -17,18 +17,19 @@ test-job:
 
 migrations-job:
   stage: migrations
-  rules:
-    - if: '$CI_COMMIT_TAG'
   services:
     - name: postgres:16-alpine
   variables:
     POSTGRES_DB: $DB_NAME
     POSTGRES_USER: $DB_USER
     POSTGRES_PASSWORD: $DB_PASSWORD
-  script:
+  before_script:
+    - dotnet tool install --global dotnet-ef
     - export ConnectionStrings__ConnectDB="Host=postgres;Port=5432;Database=$POSTGRES_DB;Username=$POSTGRES_USER;Password=$POSTGRES_PASSWORD"
+    - export PATH="$HOME/.dotnet:$HOME/.dotnet/tools:$PATH"
+  script:
     - cd project
-    - dotnet ef migrations Add Valera
+    - dotnet restore && dotnet ef migrations add Valera
     - dotnet ef database update
     - psql $ConnectionStrings__ConnectDB
     - \dt
