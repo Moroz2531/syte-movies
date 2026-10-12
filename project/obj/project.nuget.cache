@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "OlBuBODhHRI=",
+  "dgSpecHash": "4OOwIDbeyKQ=",
   "success": true,
-  "projectFilePath": "/home/ipa/iv323s16/web-dotnet/web-dotnet.csproj",
+  "projectFilePath": "/home/ipa/iv323s16/web-dotnet/project/web-dotnet.csproj",
   "expectedPackageFiles": [
     "/home/ipa/iv323s16/.nuget/packages/microsoft.aspnetcore.openapi/10.0.12/microsoft.aspnetcore.openapi.10.0.12.nupkg.sha512",
     "/home/ipa/iv323s16/.nuget/packages/microsoft.codecoverage/17.8.0/microsoft.codecoverage.17.8.0.nupkg.sha512",

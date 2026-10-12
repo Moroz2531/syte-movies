@@ -6,7 +6,7 @@ public class Valera
 
     public int Health
     {
-        get => health;
+        get => health; 
         private set => health = Math.Clamp(value, 0, 100);
     }
     public int Mana

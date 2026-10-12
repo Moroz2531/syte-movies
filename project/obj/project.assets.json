@@ -981,11 +981,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/home/ipa/iv323s16/web-dotnet/web-dotnet.csproj",
+      "projectUniqueName": "/home/ipa/iv323s16/web-dotnet/project/web-dotnet.csproj",
       "projectName": "web-dotnet",
-      "projectPath": "/home/ipa/iv323s16/web-dotnet/web-dotnet.csproj",
+      "projectPath": "/home/ipa/iv323s16/web-dotnet/project/web-dotnet.csproj",
       "packagesPath": "/home/ipa/iv323s16/.nuget/packages/",
-      "outputPath": "/home/ipa/iv323s16/web-dotnet/obj/",
+      "outputPath": "/home/ipa/iv323s16/web-dotnet/project/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "/home/ipa/iv323s16/.nuget/NuGet/NuGet.Config"

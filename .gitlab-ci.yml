@@ -1,0 +1,15 @@
+image: mcr.microsoft.com/dotnet/sdk:8.0-alpine
+
+stages:
+  - build
+  - test
+
+build-job:
+  stage: build
+  script: 
+    - cd project && dotnet build
+
+test-job:
+  stage: test
+  script:
+    - cd project && dotnet test
