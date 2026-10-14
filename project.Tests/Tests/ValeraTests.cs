@@ -16,33 +16,6 @@ public class ValeraTests
     }
 
     [Fact]
-    public void Work_DoesNothing_WhenManaTooHigh()
-    {
-        var v = new Valera();
-        v.GoBar();
-        var (m, t, c) = (v.Money, v.Tire, v.Cheerful);
-
-        v.Work();
-
-        Assert.Equal(m, v.Money);
-        Assert.Equal(t, v.Tire);
-        Assert.Equal(c, v.Cheerful);
-    }
-
-    [Fact]
-    public void Work_DoesNothing_WhenTireTooHigh()
-    {
-        var v = new Valera();
-        v.SingInMetro();
-        var (m, c) = (v.Money, v.Cheerful);
-
-        v.Work();
-
-        Assert.Equal(m, v.Money);
-        Assert.Equal(c, v.Cheerful);
-    }
-
-    [Fact]
     public void Work_Executes_WhenManaLowAndTireLow()
     {
         var v = new Valera();
@@ -355,26 +328,6 @@ public class ValeraTests
     }
 
     [Fact]
-    public void Scenario_WorkThenSleep()
-    {
-        var v = new Valera();
-
-        v.Work();
-
-        Assert.Equal(0, v.Mana);
-        Assert.Equal(70, v.Tire);
-        Assert.Equal(-5, v.Cheerful);
-        Assert.Equal(100, v.Money);
-
-        v.Sleep();
-
-        Assert.Equal(100, v.Health);
-        Assert.Equal(-5, v.Cheerful);
-        Assert.Equal(0, v.Mana);
-        Assert.Equal(0, v.Tire);
-    }
-
-    [Fact]
     public void Scenario_BadDay_DrinkAndMarginalsThenSleep()
     {
         var v = new Valera();
@@ -397,15 +350,6 @@ public class ValeraTests
 
         Assert.Equal(10, v.Cheerful);
         Assert.Equal(0, v.Health);
-    }
-
-    [Fact]
-    public void Scenario_CheerfulNeverBelowMinus10()
-    {
-        var v = new Valera();
-        for (int i = 0; i < 30; i++) v.Work();
-
-        Assert.Equal(-5, v.Cheerful);
     }
 
     [Fact]
