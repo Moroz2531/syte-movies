@@ -17,13 +17,14 @@ builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("ConnectDB")));
 
 builder.Services.AddScoped<IValeraService, ValeraService>();
+builder.Services.AddScoped<IValeraRepository, ValeraRepository>();
 
 var app = builder.Build();
 
 app.UseSwagger();
 app.UseSwaggerUI(options =>
 {
-    options.SwaggerEndpoint("/swagger/v1/swagger.json", "Valera API v1");
+    options.SwaggerEndpoint("/swagger/v1.0.0/swagger.json", "Valera API v1.0.0");
 });
 
 app.UseHttpsRedirection();

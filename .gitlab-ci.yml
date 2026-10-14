@@ -3,7 +3,7 @@ image: mcr.microsoft.com/dotnet/sdk:10.0-alpine
 stages:
   - build
   - test
-  - migrations
+  - requests
 
 build-job:
   stage: build
@@ -16,7 +16,7 @@ test-job:
     - cd project.Tests && dotnet test
 
 migrations-job:
-  stage: migrations
+  stage: requests
   services:
     - name: postgres:16-alpine
       alias: postgres
@@ -33,5 +33,12 @@ migrations-job:
   script:
     - cd project
     - dotnet restore && dotnet ef database update
+    - curl -X 'POST' 'http://localhost:5092/api/Valera' -H 'accept:*/*' -d ''
+    - curl -X 'POST' 'http://localhost:5092/api/Valera' -H 'accept:*/*' -d ''
+    - curl -X 'GET' 'http://localhost:5092/api/Valera/0' -H 'accept:*/*'
+    - curl -X 'GET' 'http://localhost:5092/api/Valera/1' -H 'accept:*/*'
+    - curl -X 'DELETE' 'http://localhost:5092/api/Valera/0' -H 'accept:*/*'
+    - curl -X 'PUT' 'http://localhost:5092/api/Valera' -H 'accept:*/*' -H 'Content-Type:application/json' -d '{"id":1, "act":0}'
+    - curl -X 'GET' 'http://localhost:5092/api/Valera/1' -H 'accept:*/*'
     - PGPASSWORD="$POSTGRES_PASSWORD" psql -h postgres -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c '\dt'
     - PGPASSWORD="$POSTGRES_PASSWORD" psql -h postgres -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c '\d "Marginals"'
