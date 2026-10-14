@@ -30,13 +30,10 @@ public class Valera
 
     public void Work()
     {
-        if (Mana < 50 && Tire < 10)
-        {
-            Cheerful -= 5;
-            Mana -= 30;
-            Money += 100;
-            Tire += 70;
-        }
+        Cheerful -= 5;
+        Mana -= 30;
+        Money += 100;
+        Tire += 70;
     }
     public void Meditate()
     {
