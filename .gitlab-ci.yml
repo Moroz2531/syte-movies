@@ -9,13 +9,20 @@ build-job:
   stage: build
   script: 
     - cd project && dotnet build
+  rules:
+    - changes:
+      - project/**
 
 test-job:
   stage: test
   script:
     - cd project.Tests && dotnet test
+  rules:
+    - changes:
+      - project.Tests/**
+      - project/Models/Valera.cs
 
-migrations-job:
+requests-job:
   stage: requests
   services:
     - name: postgres:16-alpine
@@ -32,7 +39,7 @@ migrations-job:
     - export ConnectionStrings__ConnectDB="Host=postgres;Port=5432;Database=$POSTGRES_DB;Username=$POSTGRES_USER;Password=$POSTGRES_PASSWORD"
   script:
     - cd project
-    - dotnet restore && dotnet ef database update
+    - dotnet restore && dotnet ef database update && dotnet run
     - curl -X 'POST' 'http://localhost:5092/api/Valera' -H 'accept:*/*' -d ''
     - curl -X 'POST' 'http://localhost:5092/api/Valera' -H 'accept:*/*' -d ''
     - curl -X 'GET' 'http://localhost:5092/api/Valera/0' -H 'accept:*/*'
