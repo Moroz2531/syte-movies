@@ -49,7 +49,7 @@ public class ValeraController : ControllerBase
         };
     }
 
-    [HttpDelete("{id:int}")]
+    [HttpDelete()]
     public IActionResult Delete(int id)
     {
         var result = _service.Delete(id);
