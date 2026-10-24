@@ -7,7 +7,7 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(options => 
 {
-    options.SwaggerDoc("v1.0.0", new OpenApiInfo
+    options.SwaggerDoc("v1", new OpenApiInfo
     {
         Title = "Valera",
         Version = "v1.0.0"
@@ -24,7 +24,8 @@ var app = builder.Build();
 app.UseSwagger();
 app.UseSwaggerUI(options =>
 {
-    options.SwaggerEndpoint("/swagger/v1.0.0/swagger.json", "Valera API v1.0.0");
+    options.SwaggerEndpoint("/swagger/v1/swagger.json", "Valera API v1.0.0");
+    options.RoutePrefix = string.Empty;
 });
 
 app.UseHttpsRedirection();

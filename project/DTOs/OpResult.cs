@@ -1,23 +1,3 @@
-public enum ValeraAct
-{
-    Work,
-    Meditate,
-    DrinkAndWatchSerial,
-    GoBar,
-    DrinkWithMarginals,
-    SingInMetro,
-    Sleep
-}
-
-public enum OpStatus 
-{
-    Ok,
-    NotFound,
-    Error
-}
-
-public record UpdateValeraRequest(int id, ValeraAct act);
-
 public class OpResult<T>
 {
     public bool Success { get; init; }
