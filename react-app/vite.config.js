@@ -5,6 +5,11 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   plugins: [react()],
   server: {
-    host: '10.10.16.2'
+    host: true,
+    port: 5173,
+    watch: {
+      usePolling: true,
+      interval: 200,
+    }
   },
 })

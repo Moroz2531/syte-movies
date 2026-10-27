@@ -1,0 +1,13 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    ports:
+      - "${REDIRECT_IP:-0.0.0.0}:5173:5173"
+    volumes:
+      - ./react-app:/react-app
+      - /react-app/node_modules
+    environment:
+      - WATCHCODER_USE_POLLING=true
+      - REDIRECT_IP
