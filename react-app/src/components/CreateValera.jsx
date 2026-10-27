@@ -1,12 +1,9 @@
 import { useContext } from "react"
 import { ValerasContext } from "../context/ValerasContext"
 
-const CreateValera = (props) => {
+const CreateValera = () => {
     const {
-        createValera
-    } = props
-
-    const {
+        createValera,
         newValera,
     } = useContext(ValerasContext)
 

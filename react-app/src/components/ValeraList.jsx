@@ -1,14 +1,11 @@
 import { useContext } from "react"
 import { ValerasContext } from "../context/ValerasContext"
 
-const ValeraList = (props) => {
-    const {
-        onHandleClick
-    } = props
-
+const ValeraList = () => {
     const {
         valeras,
-        filteredValeras
+        filteredValeras,
+        openValera
     } = useContext(ValerasContext)
 
     const renderValeras = filteredValeras ?? valeras
@@ -21,7 +18,7 @@ const ValeraList = (props) => {
                     <li key={valera.id}>
                         <button
                             value={valera.id}
-                            onClick={e => onHandleClick(e.target.value)}
+                            onClick={e => openValera(e.target.value)}
                         >{valera.id} {valera.name}</button>
                     </li>
                 ))}

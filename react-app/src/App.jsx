@@ -1,8 +1,11 @@
 import Valeras from "./components/Valeras.jsx"
+import { ValerasProvider } from "./context/ValerasContext.jsx"
 
 const App = () => {
     return (
-        <Valeras />
+        <ValerasProvider>
+            <Valeras />
+        </ValerasProvider>
     )
 }
 
