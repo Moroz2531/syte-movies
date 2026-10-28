@@ -1,5 +1,6 @@
 import { useContext } from "react"
 import { ValerasContext } from "../context/ValerasContext"
+import RouterLink from "./RouterLink"
 
 const ValeraList = () => {
     const {
@@ -16,6 +17,9 @@ const ValeraList = () => {
             <ul className="valeralist__list">
                 {renderValeras.map(valera => (
                     <li key={valera.id}>
+                        <RouterLink to={`/api/valera/${valera.id}`}>
+                            {valera.id} {valera.name}
+                        </RouterLink>
                         <button
                             value={valera.id}
                             onClick={e => openValera(e.target.value)}
