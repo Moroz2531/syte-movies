@@ -1,3 +1,5 @@
+using web_dotnet.Models;
+
 namespace web_dotnet.DTOs;
 
-public record UpdateValeraRequest(int id, ValeraAct act);
+public record UpdateValeraRequest(int id);

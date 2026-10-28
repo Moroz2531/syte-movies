@@ -14,4 +14,7 @@ public class OpResult<T>
 
     public static OpResult<T> Error() =>
     new() { Success = false, Status = OpStatus.Error };
+
+    public static OpResult<T> Forbidden() =>
+    new() { Success = false, Status = OpStatus.Forbid };
 }

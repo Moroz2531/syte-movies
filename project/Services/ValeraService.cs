@@ -6,7 +6,7 @@ namespace web_dotnet.Services;
 
 public class ValeraService : IValeraService
 {
-    IValeraRepository _rep;
+    readonly IValeraRepository _rep;
 
     public ValeraService(IValeraRepository rep) => _rep = rep;
 
@@ -24,10 +24,18 @@ public class ValeraService : IValeraService
         return OpResult<List<Valera>>.Ok(_rep.GetAll());
     }
 
-    public OpResult<int> DefaultCreate()
+    public OpResult<int> Create()
     {
         Valera valera = new();
 
+        _rep.Add(valera);
+        if (_rep.SaveChanges() == false)
+            return OpResult<int>.Error();
+        return OpResult<int>.Ok(valera.Id);
+    }
+
+    public OpResult<int> Create(Valera valera)
+    {
         _rep.Add(valera);
         if (_rep.SaveChanges() == false)
             return OpResult<int>.Error();
@@ -41,35 +49,97 @@ public class ValeraService : IValeraService
         if (valera is null)
             return OpResult<int>.NotFound();
 
-        switch (req.act)
-        {
-            case ValeraAct.Work:
-                if (valera.Mana < 50 && valera.Tire < 10)
-                    valera.Work();
-                else
-                    return OpResult<int>.Error();
-                break;
-            case ValeraAct.Meditate:
-                valera.Meditate();
-                break;
-            case ValeraAct.DrinkAndWatchSerial:
-                valera.DrinkAndWatchSerial();
-                break;
-            case ValeraAct.GoBar:
-                valera.GoBar();
-                break;
-            case ValeraAct.SingInMetro:
-                valera.SingInMetro();
-                break;
-            case ValeraAct.DrinkWithMarginals:
-                valera.DrinkWithMarginals();
-                break;
-            case ValeraAct.Sleep:
-                valera.Sleep();
-                break;
-        }
+
         if (_rep.SaveChanges() == false)
             return OpResult<int>.Error();
+
+        return OpResult<int>.Ok(0);
+    }
+
+    public OpResult<int> Work(UpdateValeraRequest req)
+    {
+        var valera = _rep.GetById(req.id);
+
+        if (valera is null)
+            return OpResult<int>.NotFound();
+
+        if (valera.Tire >= 10 || valera.Mana >= 50)
+            return OpResult<int>.Forbidden();
+
+        valera.Work();
+        if (_rep.SaveChanges() == false)
+            return OpResult<int>.Error();
+
+        return OpResult<int>.Ok(0);
+    }
+
+    public OpResult<int> Meditate(UpdateValeraRequest req)
+    {
+        var valera = _rep.GetById(req.id);
+
+        if (valera is null)
+            return OpResult<int>.NotFound();
+
+        valera.Meditate();
+        if (_rep.SaveChanges() == false)
+            return OpResult<int>.Error();
+
+        return OpResult<int>.Ok(0);
+    }
+
+    public OpResult<int> DrinkAndWatchSerial(UpdateValeraRequest req)
+    {
+        var valera = _rep.GetById(req.id);
+
+        if (valera is null)
+            return OpResult<int>.NotFound();
+
+        valera.DrinkAndWatchSerial();
+        if (_rep.SaveChanges() == false)
+            return OpResult<int>.Error();
+
+        return OpResult<int>.Ok(0);
+    }
+
+    public OpResult<int> GoBar(UpdateValeraRequest req)
+    {
+        var valera = _rep.GetById(req.id);
+
+        if (valera is null)
+            return OpResult<int>.NotFound();
+
+        valera.GoBar();
+        if (_rep.SaveChanges() == false)
+            return OpResult<int>.Error();
+
+        return OpResult<int>.Ok(0);
+    }
+
+    public OpResult<int> DrinkWithMarginals(UpdateValeraRequest req)
+    {
+        var valera = _rep.GetById(req.id);
+
+        if (valera is null)
+            return OpResult<int>.NotFound();
+
+        valera.DrinkWithMarginals();
+        if (_rep.SaveChanges() == false)
+            return OpResult<int>.Error();
+
+        return OpResult<int>.Ok(0);
+    }
+
+    public OpResult<int> SingInMetro(UpdateValeraRequest req)
+    {
+        var valera = _rep.GetById(req.id);
+
+        if (valera is null)
+            return OpResult<int>.NotFound();
+
+        valera.SingInMetro();
+        if (_rep.SaveChanges() == false)
+            return OpResult<int>.Error();
+
         return OpResult<int>.Ok(0);
     }
 

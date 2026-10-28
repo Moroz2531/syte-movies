@@ -4,5 +4,6 @@ public enum OpStatus
 {
     Ok,
     NotFound,
-    Error
+    Error,
+    Forbid
 }
