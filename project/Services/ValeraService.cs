@@ -1,10 +1,16 @@
+using web_dotnet.Data;
+using web_dotnet.DTOs;
+using web_dotnet.Models;
+
+namespace web_dotnet.Services;
+
 public class ValeraService : IValeraService
 {
     IValeraRepository _rep;
 
     public ValeraService(IValeraRepository rep) => _rep = rep;
 
-    public OpResult<Valera> GetById(int id) 
+    public OpResult<Valera> GetById(int id)
     {
         var valera = _rep.GetById(id);
 
@@ -13,9 +19,14 @@ public class ValeraService : IValeraService
         return OpResult<Valera>.Ok(valera);
     }
 
+    public OpResult<List<Valera>> GetAll()
+    {
+        return OpResult<List<Valera>>.Ok(_rep.GetAll());
+    }
+
     public OpResult<int> DefaultCreate()
     {
-        Valera valera = new Valera();
+        Valera valera = new();
 
         _rep.Add(valera);
         if (_rep.SaveChanges() == false)
@@ -30,7 +41,7 @@ public class ValeraService : IValeraService
         if (valera is null)
             return OpResult<int>.NotFound();
 
-        switch(req.act)
+        switch (req.act)
         {
             case ValeraAct.Work:
                 if (valera.Mana < 50 && valera.Tire < 10)

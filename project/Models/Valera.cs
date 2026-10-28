@@ -1,14 +1,36 @@
+namespace web_dotnet.Models;
+
 public class Valera
 {
     private int health, mana, tire, cheerful;
+    private string name;
 
-    public Valera() { health = 100; }
+    public Valera()
+    {
+        health = 100;
+        name = "Valera";
+    }
+
+    public Valera(string name, int health, int mana, int tire, int cheerful)
+    {
+        this.name = name;
+        this.health = health;
+        this.mana = mana;
+        this.tire = tire;
+        this.cheerful = cheerful;
+    }
 
     public int Id { get; set; }
-    
+
+    public string Name
+    {
+        get => name;
+        init => name = value;
+    }
+
     public int Health
     {
-        get => health; 
+        get => health;
         private set => health = Math.Clamp(value, 0, 100);
     }
     public int Mana

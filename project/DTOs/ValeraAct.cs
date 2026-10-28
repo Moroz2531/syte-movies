@@ -1,3 +1,5 @@
+namespace web_dotnet.DTOs;
+
 public enum ValeraAct
 {
     Work,
