@@ -1,8 +1,10 @@
+using System.Text.Json.Serialization;
+
 namespace web_dotnet.Models;
 
 public class Valera
 {
-    private int health, mana, tire, cheerful;
+    private int health, mana, tire, cheerful, money;
     private string name;
 
     public Valera()
@@ -11,16 +13,18 @@ public class Valera
         name = "Valera";
     }
 
-    public Valera(string name, int health, int mana, int tire, int cheerful)
+    [JsonConstructor]
+    public Valera(string name, int health, int mana, int tire, int cheerful, int money)
     {
         this.name = name;
         this.health = health;
         this.mana = mana;
         this.tire = tire;
         this.cheerful = cheerful;
+        this.money = money;
     }
 
-    public int Id { get; set; }
+    public int Id { get; private set; }
 
     public string Name
     {
@@ -48,7 +52,11 @@ public class Valera
         get => tire;
         private set => tire = Math.Clamp(value, 0, 100);
     }
-    public int Money { get; private set; }
+    public int Money 
+    { 
+        get => money;
+        private set => money = value;
+    }
 
     public void Work()
     {

@@ -9,6 +9,12 @@ public interface IValeraService
     OpResult<List<Valera>> GetAll();
     OpResult<int> Create();
     OpResult<int> Create(Valera valera);
-    OpResult<int> Update(UpdateValeraRequest req);
+    OpResult<int> Work(UpdateValeraRequest req);
+    OpResult<int> Meditate(UpdateValeraRequest req);
+    OpResult<int> DrinkAndWatchSerial(UpdateValeraRequest req);
+    OpResult<int> DrinkWithMarginals(UpdateValeraRequest req);
+    OpResult<int> GoBar(UpdateValeraRequest req);
+    OpResult<int> SingInMetro(UpdateValeraRequest req);
+    OpResult<int> Sleep(UpdateValeraRequest req);
     OpResult<int> Delete(int id);
 }
