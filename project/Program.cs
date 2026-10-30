@@ -21,7 +21,20 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 builder.Services.AddScoped<IValeraService, ValeraService>();
 builder.Services.AddScoped<IValeraRepository, ValeraRepository>();
 
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowReactApp", policy =>
+    {
+        policy.WithOrigins(Environment.GetEnvironmentVariable("URL_FRONTEND") ?? "http://127.0.0.1:5092")
+              .AllowAnyMethod()
+              .AllowAnyHeader();
+    });
+});
+
 var app = builder.Build();
+
+app.UseRouting();
+app.UseCors("AllowReactApp");
 
 app.UseSwagger();
 app.UseSwaggerUI(options =>
@@ -30,6 +43,6 @@ app.UseSwaggerUI(options =>
     options.RoutePrefix = string.Empty;
 });
 
-app.UseHttpsRedirection();
+//app.UseHttpsRedirection();
 app.MapControllers();
 app.Run();

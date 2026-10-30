@@ -1,17 +1,32 @@
 import { useState } from "react";
 import { useEffect } from "react";
-import useValerasLocalStorage from "./useValerasLocalStorage";
+import { api } from "../api/valerasAPI";
 
 const useValeras = () => {
-    const {
-        savedValeras,
-        saveValeras
-    } = useValerasLocalStorage()
-
-    const [valeras, setValeras] = useState(savedValeras)
+    const [valeras, setValeras] = useState([])
 
     const [newValera, setNewValera] = useState('')
     const [searchValera, setSearchValera] = useState('')
+
+    const [loading, setLoading] = useState(true)
+    const [error, setError] = useState(null)
+
+    useEffect(() => {
+        console.log("Сработал useEffect")
+        api.getValeras()
+        .then(jsonValeras => {
+            console.log("Данные успешно получены:", jsonValeras)
+            setValeras(jsonValeras)}
+        )
+        .catch(err => {
+            console.log("Ошибка!")
+            setError(err)
+        })
+        .finally(() => {setLoading(false)
+            console.log("Завершение загрузки")
+        })
+        console.log("useEffect отработал")
+    }, [])
 
     const createValera = () => {
         const valera = {
@@ -26,10 +41,6 @@ const useValeras = () => {
     const openValera = (valeraId) => {
         console.log(`открыть Валеру с идентификатором: ${valeraId}`)
     }
-
-    useEffect(() => {
-        saveValeras(valeras)
-    }, [valeras])
 
     const clearSearchValeras = searchValera.trim().toLowerCase()
     const filteredValeras = clearSearchValeras.length > 0
@@ -47,7 +58,10 @@ const useValeras = () => {
         setSearchValera,
 
         createValera,
-        openValera
+        openValera,
+
+        loading,
+        error,
     }
 }
 

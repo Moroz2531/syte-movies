@@ -6,7 +6,7 @@ const ValeraList = () => {
     const {
         valeras,
         filteredValeras,
-        openValera
+        openValera,
     } = useContext(ValerasContext)
 
     const renderValeras = filteredValeras ?? valeras
