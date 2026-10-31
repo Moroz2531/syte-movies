@@ -20,10 +20,6 @@ const ValeraList = () => {
                         <RouterLink to={`/api/valera/${valera.id}`}>
                             {valera.id} {valera.name}
                         </RouterLink>
-                        <button
-                            value={valera.id}
-                            onClick={e => openValera(e.target.value)}
-                        >{valera.id} {valera.name}</button>
                     </li>
                 ))}
             </ul>

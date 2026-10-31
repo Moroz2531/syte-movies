@@ -1,5 +1,6 @@
 import { useContext } from "react"
 import { ValerasContext } from "../context/ValerasContext"
+import RouterLink from "./RouterLink"
 
 const CreateValera = () => {
     const {
@@ -9,10 +10,10 @@ const CreateValera = () => {
 
     return (
         <div>
-            <button
-            value={newValera}
-            onClick={createValera}
-            >Создать Валеру</button>
+            <RouterLink
+                to={'/api/valera/create'}>
+                Создать Валеру
+            </RouterLink>
         </div>
     )
 }

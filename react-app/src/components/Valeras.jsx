@@ -5,24 +5,12 @@ import { useContext } from "react"
 import { ValerasContext } from "../context/ValerasContext.jsx"
 
 const Valeras = () => {
-    const {
-        loading,
-        error
-    } = useContext(ValerasContext)
-
-    if (loading === true)
-        return (
-            <div>
-                <p>Загрузка...</p>
-            </div>
-        )
-
     return (
         <div>
             <SearchValeras />
             <CreateValera />
             <ValeraList />
-        </div>    
+        </div>
     )
 }
 

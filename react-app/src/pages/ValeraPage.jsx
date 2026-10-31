@@ -1,4 +1,4 @@
-import { useEffect } from "react"
+import { useEffect, useState } from "react"
 import { api } from "../api/valerasAPI"
 
 const ValeraPage = (props) => {
@@ -20,7 +20,12 @@ const ValeraPage = (props) => {
 
     return (
         <div>
-            <p>{valera}</p>
+            <p>{valera.name}</p>
+            <p>{valera.health}</p>
+            <p>{valera.mana}</p>
+            <p>{valera.cheerful}</p>
+            <p>{valera.tire}</p>
+            <p>{valera.money}</p>
         </div>
     )
 }
