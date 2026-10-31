@@ -2,23 +2,23 @@ import { useContext } from "react"
 import { ValerasContext } from "../context/ValerasContext"
 
 const SearchValeras = () => {
-     const {
+    const {
         setSearchValera,
         searchValera
-     } = useContext(ValerasContext)
+    } = useContext(ValerasContext)
 
-     return (
+    return (
         <div>
             <input
-                className="field__input"
-                placeholder=" "
+                className="bg-gray-300 text-black text-opacity-25"
+                placeholder="Поиск..."
                 autoComplete="off"
                 type="text"
                 value={searchValera}
                 onInput={e => setSearchValera(e.target.value)}
             />
         </div>
-     )
+    )
 }
 
 export default SearchValeras

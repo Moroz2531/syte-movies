@@ -12,7 +12,9 @@ const App = () => {
     }
 
     return (
-        <Router routes={routes} />
+        <div className="min-h-screen bg-neutral-900 text-white p-6 md:p-12">
+            <Router routes={routes} />
+        </div>
     )
 }
 
