@@ -8,9 +8,9 @@ const SearchValeras = () => {
     } = useContext(ValerasContext)
 
     return (
-        <div>
+        <div className="w-1/3 max-w-md min-w-44">
             <input
-                className="bg-gray-300 text-black text-opacity-25"
+                className="w-full bg-gray-200 text-black placeholder-gray-500/80 rounded-lg px-4 py-1"
                 placeholder="Поиск..."
                 autoComplete="off"
                 type="text"
