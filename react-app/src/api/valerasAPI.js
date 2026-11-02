@@ -26,6 +26,9 @@ function request(endpoint, options = {}) {
                 throw new Error(errorData.message || `Ошибка сервера: ${response.status}`)
             })
         }
+        if (response.status === 204) {
+            return null
+        }
         return response.json()
     })
     .catch((error) => {
@@ -51,6 +54,9 @@ export const api = {
         method: 'PUT',
     }),
     meditateValera: (id) => request(`${BASE_ROUTE}/${id}/Meditate`, {
+        method: 'PUT',
+    }),
+    drinkAndWatchSerialValera: (id) => request(`${BASE_ROUTE}/${id}/DrinkAndWatchSerial`, {
         method: 'PUT',
     }),
     goBarValera: (id) => request(`${BASE_ROUTE}/${id}/GoBar`, {

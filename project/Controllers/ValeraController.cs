@@ -54,31 +54,31 @@ public class ValeraController : ControllerBase
 
     [HttpPut("{id:int}/[action]")]
     public IActionResult Work(int id) =>
-        GetStatus(_service.Work(new UpdateValeraRequest(id)));
+        GetStatusAct(_service.Work(new UpdateValeraRequest(id)));
 
     [HttpPut("{id:int}/[action]")]
     public IActionResult Meditate(int id) =>
-        GetStatus(_service.Meditate(new UpdateValeraRequest(id)));
+        GetStatusAct(_service.Meditate(new UpdateValeraRequest(id)));
 
     [HttpPut("{id:int}/[action]")]
     public IActionResult DrinkAndWatchSerial(int id) =>
-        GetStatus(_service.DrinkAndWatchSerial(new UpdateValeraRequest(id)));
+        GetStatusAct(_service.DrinkAndWatchSerial(new UpdateValeraRequest(id)));
 
     [HttpPut("{id:int}/[action]")]
     public IActionResult GoBar(int id) =>
-        GetStatus(_service.GoBar(new UpdateValeraRequest(id)));
+        GetStatusAct(_service.GoBar(new UpdateValeraRequest(id)));
 
     [HttpPut("{id:int}/[action]")]
     public IActionResult DrinkWithMarginals(int id) =>
-        GetStatus(_service.DrinkWithMarginals(new UpdateValeraRequest(id)));
+        GetStatusAct(_service.DrinkWithMarginals(new UpdateValeraRequest(id)));
 
     [HttpPut("{id:int}/[action]")]
     public IActionResult SingInMetro(int id) =>
-        GetStatus(_service.SingInMetro(new UpdateValeraRequest(id)));
+        GetStatusAct(_service.SingInMetro(new UpdateValeraRequest(id)));
 
     [HttpPut("{id:int}/[action]")]
     public IActionResult Sleep(int id) => 
-        GetStatus(_service.Sleep(new UpdateValeraRequest(id)));
+        GetStatusAct(_service.Sleep(new UpdateValeraRequest(id)));
     
     [HttpDelete()]
     public IActionResult Delete (int id)
@@ -94,11 +94,11 @@ public class ValeraController : ControllerBase
         };
     }
 
-    private StatusCodeResult GetStatus(OpResult<int> result)
+    private StatusCodeResult GetStatusAct(OpResult<int> result)
     {
         return result.Status switch
         {
-            OpStatus.Ok => Ok(),
+            OpStatus.Ok => NoContent(),
             OpStatus.Forbid => StatusCode(403),
             OpStatus.NotFound => NotFound(),
             OpStatus.Error => BadRequest(),
