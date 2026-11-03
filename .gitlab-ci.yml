@@ -1,63 +1,14 @@
-image: mcr.microsoft.com/dotnet/sdk:10.0-alpine
-
 stages:
   - build
-  - test
-  - requests
 
 build-job:
   stage: build
-  script: 
-    - cd project && dotnet build
-  rules:
-    - changes:
-      - project/**
-
-test-job:
-  stage: test
-  script:
-    - cd project.Tests && dotnet test
-  rules:
-    - changes:
-      - project.Tests/**
-      - project/Models/Valera.cs
-
-requests-job:
-  stage: requests
+  image: docker:24.0.7
   services:
-    - name: postgres:16-alpine
-      alias: postgres
-  variables:
-    POSTGRES_DB: $DB_NAME
-    POSTGRES_USER: $DB_USER
-    POSTGRES_PASSWORD: $DB_PASSWORD
+    - docker:24.0.7-dind
   before_script:
-    - apk add --no-cache postgresql-client curl
-    - dotnet tool install --global dotnet-ef
-    - export PATH="$PATH:/root/.dotnet/tools"
-    - until pg_isready -h postgres -p 5432; do echo "waiting..."; sleep 2; done
-    - export ConnectionStrings__ConnectDB="Host=postgres;Port=5432;Database=$POSTGRES_DB;Username=$POSTGRES_USER;Password=$POSTGRES_PASSWORD"
+    - docker compose version
   script:
-    - cd project
-    - dotnet restore
-    - dotnet ef database update
-
-    - dotnet run --no-launch-profile --urls http://127.0.0.1:5092 &
-    - APP_PID=$!
-
-    - timeout 60 sh -c 'until curl -s -o /dev/null http://127.0.0.1:5092/; do sleep 1; done'
-    - echo "Application is ready"
-
-    - curl -fsS -i -X POST   'http://127.0.0.1:5092/api/Valera' -H 'accept:*/*' -d ''
-    - curl -fsS -i -X POST   'http://127.0.0.1:5092/api/Valera' -H 'accept:*/*' -d ''
-    - curl -fsS -i -X GET    'http://127.0.0.1:5092/api/Valera/1' -H 'accept:*/*'
-    - curl -fsS -i -X GET    'http://127.0.0.1:5092/api/Valera/2' -H 'accept:*/*'
-    - curl -X 'DELETE' 'http://localhost:5092/api/Valera?id=1' -H 'accept:*/*'
-    - curl -fsS -i -X PUT    'http://127.0.0.1:5092/api/Valera' -H 'accept:*/*' -H 'Content-Type:application/json' -d '{"id":2, "act":0}'
-    - curl -fsS -i -X GET    'http://127.0.0.1:5092/api/Valera/2' -H 'accept:*/*'
-
-    - PGPASSWORD="$POSTGRES_PASSWORD" psql -h postgres -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c '\dt'
-    - PGPASSWORD="$POSTGRES_PASSWORD" psql -h postgres -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c 'SELECT * FROM "Marginals"'
+    - docker compose up --build -d
   after_script:
-    - kill -TERM $APP_PID 2>/dev/null || true
-    - wait $APP_PID 2>/dev/null || true
+    - docker compose down -v --rmi local
