@@ -6,7 +6,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace web_dotnet.Migrations
 {
     /// <inheritdoc />
-    public partial class Valera : Migration
+    public partial class Marginals : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -17,6 +17,7 @@ namespace web_dotnet.Migrations
                 {
                     Id = table.Column<int>(type: "integer", nullable: false)
                         .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                    Name = table.Column<string>(type: "text", nullable: false),
                     Health = table.Column<int>(type: "integer", nullable: false),
                     Mana = table.Column<int>(type: "integer", nullable: false),
                     Cheerful = table.Column<int>(type: "integer", nullable: false),
