@@ -24,18 +24,11 @@ public class ValeraService : IValeraService
         return OpResult<List<Valera>>.Ok(_rep.GetAll());
     }
 
-    public OpResult<int> Create()
-    {
-        Valera valera = new();
-
-        _rep.Add(valera);
-        if (_rep.SaveChanges() == false)
-            return OpResult<int>.Error();
-        return OpResult<int>.Ok(valera.Id);
-    }
-
     public OpResult<int> Create(Valera valera)
     {
+        if (string.IsNullOrEmpty(valera.Name))
+            return OpResult<int>.Forbidden();
+
         _rep.Add(valera);
         if (_rep.SaveChanges() == false)
             return OpResult<int>.Error();
@@ -43,25 +36,43 @@ public class ValeraService : IValeraService
     }
 
     private bool IsWorkValid(Valera valera) =>
-        valera.Tire >= 10 || valera.Mana >= 50;
+        !(valera.Tire >= 10 | valera.Mana >= 50);
+
+    private bool IsMeditateValid(Valera valera) =>
+        !(valera.Tire > 80 | valera.Cheerful > 8);
+
+    private bool IsDrinkAndWatchSerialValid(Valera valera) =>
+        !(valera.Cheerful < -5 | valera.Mana > 70 |
+        valera.Tire > 80 | valera.Health < 30 | valera.Money < 20);
+
+    private bool IsGoBarValid(Valera valera) =>
+        !(valera.Mana > 30 | valera.Tire > 75 |
+        valera.Health < 35 | valera.Money < 100);
+
+    private bool IsDrinkWithMarginalsValid(Valera valera) =>
+        !(valera.Health < 70 | valera.Mana > 30 | valera.Tire > 75 |
+        valera.Money < 50);
+
+    private bool IsSingInMetroValid(Valera valera) =>
+        !(valera.Mana > 80 | valera.Tire > 70);
 
     public OpResult<int> Work(UpdateValeraRequest req) =>
         Update(req, (valera) => valera.Work(), IsWorkValid);
 
     public OpResult<int> Meditate(UpdateValeraRequest req) =>
-        Update(req, (valera) => valera.Meditate());
+        Update(req, (valera) => valera.Meditate(), IsMeditateValid);
 
     public OpResult<int> DrinkAndWatchSerial(UpdateValeraRequest req) =>
-        Update(req, (valera) => valera.DrinkAndWatchSerial());
+        Update(req, (valera) => valera.DrinkAndWatchSerial(), IsDrinkAndWatchSerialValid);
 
     public OpResult<int> GoBar(UpdateValeraRequest req) =>
-        Update(req, (valera) => valera.GoBar());
+        Update(req, (valera) => valera.GoBar(), IsGoBarValid);
 
     public OpResult<int> DrinkWithMarginals(UpdateValeraRequest req) =>
-        Update(req, (valera) => valera.DrinkWithMarginals());
+        Update(req, (valera) => valera.DrinkWithMarginals(), IsDrinkWithMarginalsValid);
 
     public OpResult<int> SingInMetro(UpdateValeraRequest req) =>
-        Update(req, (valera) => valera.SingInMetro());
+        Update(req, (valera) => valera.SingInMetro(), IsSingInMetroValid);
 
     public OpResult<int> Sleep(UpdateValeraRequest req) =>
         Update(req, (valera) => valera.Sleep());

@@ -55,6 +55,7 @@ const ValeraProgressBar = (props) => {
 
 const ValeraActionBar = (props) => {
     const { 
+        valera,
         params,
         setLoading
      } = props
@@ -65,14 +66,21 @@ const ValeraActionBar = (props) => {
         setLoading(true)
     }
 
+    const isDisabledWork = valera.tire >= 10 | valera.mana >= 50
+    const isDisabledMeditate = valera.tire >= 80 | valera.cheerful > 8
+    const isDisabledDrinkAndWatchSerial = valera.cheerful < -5 | valera.mana > 70 | valera.tire > 80 | valera.health < 30 | valera.money < 20
+    const isDisabledGoBar = valera.mana > 30 | valera.tire > 75 | valera.health < 35 | valera.money < 100
+    const isDisabledDrinkWithMarginals = valera.health < 70 | valera.mana > 30 | valera.tire > 75 | valera.money < 50
+    const isDisabledSingInMetro = valera.mana > 80 | valera.tire > 70
+
     const actions = [
-        { name: "Пойти на работу",                   handle: api.workValera },
-        { name: "Созерцать природу",                 handle: api.meditateValera },
-        { name: "Пить вино и смотреть сериал",       handle: api.drinkAndWatchSerialValera },
-        { name: "Сходить в бар",                     handle: api.goBarValera },
-        { name: "Выпить с маргинальными личностями", handle: api.drinkWithMarginalsValera },
-        { name: "Петь в метро",                      handle: api.singInMetroValera },
-        { name: "Спать",                             handle: api.sleepValera },
+        { name: "Пойти на работу",                   handle: api.workValera,                isDisabled: isDisabledWork},
+        { name: "Созерцать природу",                 handle: api.meditateValera,            isDisabled: isDisabledMeditate},
+        { name: "Пить вино и смотреть сериал",       handle: api.drinkAndWatchSerialValera, isDisabled: isDisabledDrinkAndWatchSerial},
+        { name: "Сходить в бар",                     handle: api.goBarValera,               isDisabled: isDisabledGoBar},
+        { name: "Выпить с маргинальными личностями", handle: api.drinkWithMarginalsValera,  isDisabled: isDisabledDrinkWithMarginals},
+        { name: "Петь в метро",                      handle: api.singInMetroValera,         isDisabled: isDisabledSingInMetro},
+        { name: "Спать",                             handle: api.sleepValera,               isDisabled: false},
     ]
 
     return (
@@ -80,7 +88,9 @@ const ValeraActionBar = (props) => {
             {actions.map((action) => (
                 <div key={action.name}>
                     <button
-                        className="mt-4 hover:bg-neutral-700/50 border border-dashed border-neutral-700 hover:border-neutral-600 p-2 rounded-xl duration-200 w-full overflow-hidden"
+                        disabled={action.isDisabled}
+                        className="mt-4 hover:bg-neutral-700/50 border border-dashed border-neutral-700 hover:border-neutral-600 p-2 rounded-xl duration-200 w-full overflow-hidden
+                                   disabled:opacity-10"
                         onClick={() => handleAction(action.handle)}
                     >
                         {action.name}
@@ -105,9 +115,6 @@ const ValeraPage = (props) => {
             .finally(() => setLoading(false))
     }, [loading])
 
-    if (loading) return <div>Загрузка...</div>
-    if (error) return <div>Ошибка: {error}</div>
-
     return (
         <div>
             <div className="border-b border-neutral-700 mb-4">
@@ -115,7 +122,7 @@ const ValeraPage = (props) => {
             </div>
             <div className="grid grid-cols-2">
                 <ValeraProgressBar valera={valera} />
-                <ValeraActionBar params={params} setLoading={setLoading} />
+                <ValeraActionBar valera={valera} params={params} setLoading={setLoading} />
             </div>
         </div>
     )
