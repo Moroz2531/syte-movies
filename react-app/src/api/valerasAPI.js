@@ -1,74 +1,102 @@
-const URL = ''
-const BASE_ROUTE = '/api/Valera'
+const URL = "";
+const BASE_ROUTE = "/api/Valera";
 
 function request(endpoint, options = {}) {
-    const url = `${URL}${endpoint}`
+  const url = `${URL}${endpoint}`;
 
-    const headers = {
-        'Content-Type': 'application/json',
-        ...options.headers,
-    }
+  const headers = {
+    "Content-Type": "application/json",
+    ...options.headers,
+  };
 
-    const config = {
-        ...options,
-        headers
-    }
+  const config = {
+    ...options,
+    headers,
+  };
 
-    if (config.body && typeof config.body === 'object') {
-        config.body = JSON.stringify(config.body);
-    }
+  if (config.body && typeof config.body === "object") {
+    config.body = JSON.stringify(config.body);
+  }
 
-    return fetch(url, config).then((response) => {
-        if (!response.ok) {
-            return response.json()
-            .catch(() => ({}))
-            .then((errorData) => {
-                throw new Error(errorData.message || `Ошибка сервера: ${response.status}`)
-            })
-        }
-        if (response.status === 204) {
-            return null
-        }
-        return response.json()
+  return fetch(url, config)
+    .then((response) => {
+      if (!response.ok) {
+        return response
+          .json()
+          .catch(() => ({}))
+          .then((errorData) => {
+            throw new Error(
+              errorData.message || `Ошибка сервера: ${response.status}`,
+            );
+          });
+      }
+      if (response.status === 204) {
+        return null;
+      }
+      return response.json();
     })
     .catch((error) => {
-        console.error(`API Error [${options.method || 'GET'} ${endpoint}]:`, error.message)
-        throw error
-    })
+      console.error(
+        `API Error [${options.method || "GET"} ${endpoint}]:`,
+        error.message,
+      );
+      throw error;
+    });
 }
 
 export const api = {
-    getValeras: () => request(`${BASE_ROUTE}`),
-    getValeraById: (id) => request(`${BASE_ROUTE}/${id}`),
+  getValeras: () => request(`${BASE_ROUTE}`),
+  getValeraById: (id) => request(`${BASE_ROUTE}/${id}`),
 
-    createValera: (valeraData) => request(`${BASE_ROUTE}`, {
-        method: 'POST',
-        body: valeraData,
-    }),
-
-    deleteUser: (id) => request(`${BASE_ROUTE}/${id}`, {
-        method: 'DELETE',
+  createValera: (valeraData) =>
+    request(`${BASE_ROUTE}`, {
+      method: "POST",
+      body: valeraData,
     }),
 
-    workValera: (id) => request(`${BASE_ROUTE}/${id}/Work`, {
-        method: 'PUT',
+  registerUser: (userData) =>
+    request(`${BASE_ROUTE}/api/auth/register`, {
+      method: "POST",
+      body: userData,
     }),
-    meditateValera: (id) => request(`${BASE_ROUTE}/${id}/Meditate`, {
-        method: 'PUT',
+
+  welcomeUser: (userData) =>
+    request(`${BASE_ROUTE}/api/auth/login`, {
+      method: "POST",
+      body: userData,
     }),
-    drinkAndWatchSerialValera: (id) => request(`${BASE_ROUTE}/${id}/DrinkAndWatchSerial`, {
-        method: 'PUT',
+
+  deleteUser: (id) =>
+    request(`${BASE_ROUTE}/${id}`, {
+      method: "DELETE",
     }),
-    goBarValera: (id) => request(`${BASE_ROUTE}/${id}/GoBar`, {
-        method: 'PUT',
+
+  workValera: (id) =>
+    request(`${BASE_ROUTE}/${id}/Work`, {
+      method: "PUT",
     }),
-    drinkWithMarginalsValera: (id) => request(`${BASE_ROUTE}/${id}/DrinkWithMarginals`, {
-        method: 'PUT',
+  meditateValera: (id) =>
+    request(`${BASE_ROUTE}/${id}/Meditate`, {
+      method: "PUT",
     }),
-    singInMetroValera: (id) => request(`${BASE_ROUTE}/${id}/SingInMetro`, {
-        method: 'PUT',
+  drinkAndWatchSerialValera: (id) =>
+    request(`${BASE_ROUTE}/${id}/DrinkAndWatchSerial`, {
+      method: "PUT",
     }),
-    sleepValera: (id) => request(`${BASE_ROUTE}/${id}/Sleep`, {
-        method: 'PUT',
+  goBarValera: (id) =>
+    request(`${BASE_ROUTE}/${id}/GoBar`, {
+      method: "PUT",
     }),
-}
+  drinkWithMarginalsValera: (id) =>
+    request(`${BASE_ROUTE}/${id}/DrinkWithMarginals`, {
+      method: "PUT",
+    }),
+  singInMetroValera: (id) =>
+    request(`${BASE_ROUTE}/${id}/SingInMetro`, {
+      method: "PUT",
+    }),
+  sleepValera: (id) =>
+    request(`${BASE_ROUTE}/${id}/Sleep`, {
+      method: "PUT",
+    }),
+};
