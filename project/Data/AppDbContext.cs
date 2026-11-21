@@ -8,4 +8,19 @@ public class AppDbContext : DbContext
     public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
 
     public DbSet<Valera> Marginals { get; set; }
+    public DbSet<User> Users { get; set; }
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        base.OnModelCreating(modelBuilder);
+
+        modelBuilder.Entity<User>(e =>
+        {
+            e.Property(u => u.Email).IsRequired().HasMaxLength(256);
+            e.Property(u => u.Username).IsRequired().HasMaxLength(100);
+            e.Property(u => u.PasswordHash).IsRequired();
+
+            e.HasIndex(u => u.Email).IsUnique();
+        });
+    }
 }
