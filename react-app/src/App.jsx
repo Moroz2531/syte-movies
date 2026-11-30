@@ -1,4 +1,6 @@
 import CreatePage from "./pages/CreatePage"
+import LoginPage from "./pages/LoginPage"
+import RegisterPage from "./pages/RegisterPage"
 import ValeraPage from "./pages/ValeraPage"
 import ValerasPage from "./pages/ValerasPage"
 import Router from "./Router"
@@ -7,6 +9,8 @@ const App = () => {
     const routes = {
         '/api/valera': ValerasPage,
         '/api/valera/create': CreatePage,
+        '/api/auth/register': RegisterPage,
+        '/api/auth/login': LoginPage,
         '/api/valera/:id': ValeraPage,
         '*': () => <div>404 Page not found</div>
     }
