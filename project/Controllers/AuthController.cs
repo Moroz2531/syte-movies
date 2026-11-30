@@ -32,4 +32,18 @@ public class AuthController : ControllerBase
             _ => StatusCode(StatusCodes.Status500InternalServerError)
         };
     }
+
+    [HttpPost("login")]
+    public IActionResult Login([FromBody] LoginRequest request)
+    {
+        var result = _service.Login(request);
+
+        return result.Status switch
+        {
+            StatusCodes.Status200OK => Ok(new { token = result.Token }),
+            StatusCodes.Status400BadRequest => BadRequest(result.Error),
+            StatusCodes.Status401Unauthorized => Unauthorized(result.Error),
+            _ => StatusCode(StatusCodes.Status500InternalServerError)
+        };
+    }
 }
