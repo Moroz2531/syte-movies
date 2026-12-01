@@ -5,6 +5,8 @@ using web_dotnet.Data;
 using Microsoft.Extensions.Options;
 using System.Security.Claims;
 using web_dotnet.Exceptions;
+using System.IdentityModel.Tokens.Jwt;
+using Microsoft.IdentityModel.Tokens;
 
 namespace web_dotnet.Services;
 
@@ -39,5 +41,48 @@ public class AuthService : IAuthService
             return OpResult<int>.Forbidden();
         }
         return OpResult<int>.Ok(StatusCodes.Status204NoContent);
+    }
+
+    public OpResult<LoginResponse> Login(LoginRequest req)
+    {
+        var user = _rep.GetByEmail(req.Email);
+
+        if (user is null)
+            return OpResult<LoginResponse>.NotFound();
+        
+        var verifyResult = _hasher.VerifyHashedPassword(user, user.Password, req.Password);
+
+        if (verifyResult == PasswordVerificationResult.Failed)
+        {
+            return OpResult<LoginResponse>.Error();
+        } 
+        else if (verifyResult == PasswordVerificationResult.SuccessRehashNeeded) 
+        {
+            user.Password = _hasher.HashPassword(user, req.Password);    
+            _rep.SaveChanges();   
+        }
+
+        // Возвращаем результат с Jwt токеном
+        return OpResult<LoginResponse>.Ok(new LoginResponse(GenerateToken(user)));
+    }
+
+    private string GenerateToken(User user)
+    {
+        var claims = new List<Claim> 
+        {
+            new(ClaimTypes.NameIdentifier, user.Id.ToString()),
+            new(ClaimTypes.Email, user.Email),
+            new(ClaimTypes.Role, user.Role)
+        };
+
+        var jwt = new JwtSecurityToken(
+            issuer: _jwt.Issuer,
+            audience: _jwt.Audience,
+            claims: claims,
+            expires: DateTime.UtcNow.AddMinutes(_jwt.LifeTimeMinutes),
+            signingCredentials: new SigningCredentials(_jwt.GetSymmetricSecurityKey(), SecurityAlgorithms.HmacSha256)
+        );
+
+        return new JwtSecurityTokenHandler().WriteToken(jwt);
     }
 }

@@ -25,16 +25,17 @@ services:
     environment:
       - ASPNETCORE_HTTP_PORTS=5092
       - ConnectionStrings__ConnectDB=Host=database;Port=5432;Database=webdotnet;Username=postgres;Password=postgres
+      - Jwt__Key=${Jwt__Key}
       - URL_FRONTEND=http://web:5173
     depends_on:
       database:
         condition: service_healthy
     healthcheck:
-      test: ["CMD", "nc", "-zw", "1", "localhost", "5092"]
+      test: ["CMD", "nc", "-zw", "1", "127.0.0.1", "5092"]
       interval: 5s
-      timeout: 3s
-      retries: 10
-      start_period: 30s
+      timeout: 5s
+      retries: 20
+      start_period: 60s
     develop:
       watch:
         - action: rebuild

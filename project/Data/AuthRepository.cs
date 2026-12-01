@@ -41,4 +41,9 @@ public class AuthRepository : IAuthRepository
         Npgsql.PostgresException pg => pg.SqlState == "23505",
         _ => false
     };
+
+    public void SaveChanges()
+    {
+        _db.SaveChanges();
+    }
 }

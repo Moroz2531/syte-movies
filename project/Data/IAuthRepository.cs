@@ -6,4 +6,5 @@ public interface IAuthRepository
 {
     User? GetByEmail(string email);
     void Add(User user);
+    void SaveChanges();
 }
