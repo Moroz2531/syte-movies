@@ -16,9 +16,9 @@ public class AppDbContext : DbContext
 
         modelBuilder.Entity<User>(e =>
         {
-            e.Property(u => u.Email).IsRequired().HasMaxLength(256);
-            e.Property(u => u.Username).IsRequired().HasMaxLength(100);
-            e.Property(u => u.PasswordHash).IsRequired();
+            e.Property(u => u.Email).IsRequired();
+            e.Property(u => u.Username).IsRequired();
+            e.Property(u => u.Password).IsRequired();
 
             e.HasIndex(u => u.Email).IsUnique();
         });

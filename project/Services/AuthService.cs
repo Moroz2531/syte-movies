@@ -4,6 +4,7 @@ using web_dotnet.Models;
 using web_dotnet.Data;
 using Microsoft.Extensions.Options;
 using System.Security.Claims;
+using web_dotnet.Exceptions;
 
 namespace web_dotnet.Services;
 
@@ -20,90 +21,23 @@ public class AuthService : IAuthService
         _jwt = jwt.Value;
     }
 
-    public RegisterResponse Register(RegisterRequest req)
+    public OpResult<int> Register(RegisterRequest req)
     {
-        if (string.IsNullOrWhiteSpace(req.Email) ||
-            string.IsNullOrWhiteSpace(req.Password) ||
-            string.IsNullOrWhiteSpace(req.Username))
-        {
-            return new RegisterResponse(
-                StatusCodes.Status400BadRequest,
-                "email, password и username обязательны.");
-        }
+        // исключения - дорого. Используем GetByEmail
+        if (_rep.GetByEmail(req.Email) is not null)
+            return OpResult<int>.Forbidden();
 
-        var user = new User
-        {
-            Email = req.Email.Trim(),
-            Username = req.Username.Trim()
-        };
-        user.PasswordHash = _hasher.HashPassword(user, req.Password);
+        var user = new User(req.Email, req.Username, null, null);
+        user.Password = _hasher.HashPassword(user, req.Password);
 
-        try
+        try 
         {
             _rep.Add(user);
-            _rep.SaveChanges();
-        }
-        catch (Exception)
+        } 
+        catch(DuplicateEmailException)
         {
-            return new RegisterResponse(StatusCodes.Status409Conflict, "пользователь с таким email уже существует.");
+            return OpResult<int>.Forbidden();
         }
-
-        return new RegisterResponse(StatusCodes.Status204NoContent, "");
-    }
-
-    public LoginResponse Login(LoginRequest req)
-    {
-        if (string.IsNullOrWhiteSpace(req.Email) || string.IsNullOrWhiteSpace(req.Password))
-        {
-            return new LoginResponse(StatusCodes.Status400BadRequest, "email и пароль обязательны.");
-        }
-
-        var user = _rep.GetByEmail(req.Email);
-
-        if (user is null)
-        {
-            return new LoginResponse(StatusCodes.Status401Unauthorized, "неверный email или пароль.");
-        }
-
-        var verify = _hasher.VerifyHashedPassword(user, user.PasswordHash, req.Password);
-        if (verify == PasswordVerificationResult.Failed)
-        {
-            return new LoginResponse(StatusCodes.Status401Unauthorized, "Неверный email или пароль.");
-        }
-
-        if (verify == PasswordVerificationResult.SuccessRehashNeeded)
-        {
-            user.PasswordHash = _hasher.HashPassword(user, req.Password);
-            _rep.SaveChanges();
-        }
-
-        var token = GenerateToken(user);
-        return new LoginResponse(StatusCodes.Status200OK, "", token);
-    }
-
-    private string GenerateToken(User user)
-    {
-        var claims = new[]
-        {
-            new Claim(JwtRegisteredClaimNames.Sub, user.Id.ToString()),
-            new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
-            new Claim(JwtRegisteredClaimNames.Email, user.Email),
-            new Claim(ClaimTypes.Email, user.Email),
-            new Claim(ClaimTypes.Role, user.Role),
-            new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
-        };
-
-        var creds = new SigningCredentials(
-            new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_jwt.Key)),
-            SecurityAlgorithms.HmacSha256);
-            
-        var token = new JwtSecurityToken(
-            issuer: _jwt.Issuer,
-            audience: _jwt.Audience,
-            claims: claims,
-            expires: DateTime.UtcNow.AddMinutes(_jwt.LifetimeMinutes),
-            signingCredentials: creds);
-
-        return new JwtSecurityTokenHandler().WriteToken(token);
+        return OpResult<int>.Ok(StatusCodes.Status204NoContent);
     }
 }

@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using web_dotnet.Exceptions;
 using web_dotnet.Models;
 
 namespace web_dotnet.Data;
@@ -23,10 +24,21 @@ public class AuthRepository : IAuthRepository
     public void Add(User user)
     {
         _db.Users.Add(user);
+        try
+        {
+            _db.SaveChanges();
+        }
+        catch (DbUpdateException ex) when (IsUniqueEmailViolation(ex))
+        {
+            _db.Entry(user).State = EntityState.Detached;
+            throw new DuplicateEmailException(user.Email, ex);
+        }
     }
 
-    public void SaveChanges()
+    private static bool IsUniqueEmailViolation(DbUpdateException ex) 
+        => ex.InnerException switch
     {
-        _db.SaveChanges();
-    }
+        Npgsql.PostgresException pg => pg.SqlState == "23505",
+        _ => false
+    };
 }

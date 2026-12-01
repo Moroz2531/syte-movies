@@ -1,10 +1,12 @@
 namespace web_dotnet.Models;
 
-public class User
+using System.Text.Json.Serialization;
+
+public class User(string email, string username, string? password, string? role)
 {
-    public int Id { get; set; }
-    public string Email { get; set; } = null!;
-    public string Username { get; set; } = null!;
-    public string PasswordHash { get; set; } = null!;
-    public string Role { get; set; } = "User";
+    public int Id { get; private set; }
+    public string Email { get; private set; } = email;
+    public string Username { get; private set; } = username;
+    public string Password { get; set; } = password ?? "";
+    public string Role { get; private set; } = role ?? "User";
 }

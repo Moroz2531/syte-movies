@@ -8,42 +8,23 @@ namespace web_dotnet.Controllers;
 [Route("api/auth")]
 public class AuthController : ControllerBase
 {
-    private readonly IAuthService _service;
+    private readonly IAuthService _auth;
 
-    public AuthController(IAuthService service)
+    public AuthController(IAuthService auth)
     {
-        _service = service;
+        _auth = auth;
     }
 
     [HttpPost("register")]
     public IActionResult Register([FromBody] RegisterRequest request)
     {
-        var result = _service.Register(request);
+        var result = _auth.Register(request);
 
         return result.Status switch
         {
-            StatusCodes.Status204NoContent =>
-                StatusCode(StatusCodes.Status204NoContent),
-
-            StatusCodes.Status409Conflict => Conflict(result.Error),
-    
-            StatusCodes.Status400BadRequest => BadRequest(result.Error),
-
-            _ => StatusCode(StatusCodes.Status500InternalServerError)
-        };
-    }
-
-    [HttpPost("login")]
-    public IActionResult Login([FromBody] LoginRequest request)
-    {
-        var result = _service.Login(request);
-
-        return result.Status switch
-        {
-            StatusCodes.Status200OK => Ok(new { token = result.Token }),
-            StatusCodes.Status400BadRequest => BadRequest(result.Error),
-            StatusCodes.Status401Unauthorized => Unauthorized(result.Error),
-            _ => StatusCode(StatusCodes.Status500InternalServerError)
+            OpStatus.Ok     => StatusCode(StatusCodes.Status204NoContent),
+            OpStatus.Forbid => StatusCode(StatusCodes.Status403Forbidden),
+            _               => StatusCode(StatusCodes.Status500InternalServerError)
         };
     }
 }

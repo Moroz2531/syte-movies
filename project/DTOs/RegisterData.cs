@@ -1,6 +1,16 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace web_dotnet.DTOs;
 
 
-public record RegisterRequest(string Email, string Password, string Username);
+public class RegisterRequest
+{
+    [Required, EmailAddress]
+    public string Email { get; init; } = default!;
 
-public record RegisterResponse(int Status, string Error);
+    [Required]
+    public string Username { get; init; } = default!;
+
+    [Required]
+    public string Password { get; init; } = default!;
+}
