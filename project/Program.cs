@@ -60,12 +60,10 @@ var jwtOptions = jwtSection.Get<JwtOptions>() ?? new JwtOptions();
 
 builder.Services.Configure<JwtOptions>(jwtSection);
 
-builder.Services.AddAuthorization(options =>
-{
-    options.FallbackPolicy = new AuthorizationPolicyBuilder()
+builder.Services.AddAuthorizationBuilder()
+    .SetFallbackPolicy(new AuthorizationPolicyBuilder()
         .RequireAuthenticatedUser()
-        .Build();
-});
+        .Build());
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
     {
@@ -84,6 +82,13 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             IssuerSigningKey = jwtOptions.GetSymmetricSecurityKey()
         };
     });
+
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy("AdminPermActValeras", policy => 
+        policy.Requirements.Add(new AllActWithValerasRequirement()));
+});
+builder.Services.AddScoped<IAuthorizationHandler, AdminHandler>();
 
 var app = builder.Build();
 
