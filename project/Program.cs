@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
+using web_dotnet.Authorization;
 using web_dotnet.Data;
 using web_dotnet.DTOs;
 using web_dotnet.Models;
@@ -85,7 +86,7 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 
 builder.Services.AddAuthorization(options =>
 {
-    options.AddPolicy("AdminPermActValeras", policy => 
+    options.AddPolicy(AppPolicies.CanAllActionsWithValeras, policy => 
         policy.Requirements.Add(new AllActWithValerasRequirement()));
 });
 builder.Services.AddScoped<IAuthorizationHandler, AdminHandler>();

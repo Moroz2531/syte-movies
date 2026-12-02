@@ -1,17 +1,18 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using web_dotnet.Authorization;
 using web_dotnet.DTOs;
 using web_dotnet.Models;
 using web_dotnet.Services;
 
 namespace web_dotnet.Controllers;
 
-[ApiController]
-[Route("api/[controller]")]
-public class ValeraController : ControllerBase
-{
-    readonly private IValeraService _service;
 
-    public ValeraController(IValeraService service) => _service = service;
+[Route("api/Valera")]
+[Authorize(Policy = AppPolicies.CanAllActionsWithValeras)]
+public class ValeraController : BaseValeraController
+{
+    public ValeraController(IValeraService service) : base(service) {}
 
     [HttpGet("{id:int}")]
     public ActionResult<Valera> GetById(int id)
@@ -35,19 +36,6 @@ public class ValeraController : ControllerBase
         return result.Status switch
         {
             OpStatus.Ok => Ok(result.Value),
-            _ => StatusCode(500)
-        };
-    }
-
-    [HttpPost()]
-    public ActionResult<int> Create([FromBody] Valera valera)
-    {
-        var result = _service.Create(valera);
-
-        return result.Status switch
-        {
-            OpStatus.Ok => Ok(result.Value),
-            OpStatus.Error => BadRequest(),
             _ => StatusCode(500)
         };
     }
@@ -81,7 +69,7 @@ public class ValeraController : ControllerBase
         GetStatusAct(_service.Sleep(new UpdateValeraRequest(id)));
     
     [HttpDelete()]
-    public IActionResult Delete (int id)
+    public IActionResult Delete(int id)
     {
         var result = _service.Delete(id);
 
