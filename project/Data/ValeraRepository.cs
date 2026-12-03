@@ -19,6 +19,11 @@ public class ValeraRepository : IValeraRepository
         return [.. _context.Marginals];
     }
 
+    public List<Valera> GetAll(int userId)
+    {
+        return [.. _context.Marginals.Where(t => t.UserId == userId)];
+    }
+
     public void Add(Valera valera) =>
         _context.Marginals.Add(valera);
 

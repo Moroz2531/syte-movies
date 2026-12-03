@@ -10,19 +10,6 @@ public abstract class BaseValeraController(IValeraService service) : ControllerB
 {
     readonly protected IValeraService _service = service;
 
-    [HttpPost("/api/Valera")]
-    public ActionResult<int> Create([FromBody] Valera valera)
-    {
-        var result = _service.Create(valera);
-
-        return result.Status switch
-        {
-            OpStatus.Ok => Ok(result.Value),
-            OpStatus.Error => BadRequest(),
-            _ => StatusCode(500)
-        };
-    }
-
     protected StatusCodeResult GetStatusAct(OpResult<int> result)
     {
         return result.Status switch

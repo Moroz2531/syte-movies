@@ -7,11 +7,11 @@ using web_dotnet.Services;
 
 namespace web_dotnet.Controllers;
 
-[Route("api/Valera/my")]
-public class ValeraControllerUsers : BaseValeraController
-{
-    public ValeraControllerUsers(IValeraService service) : base(service) {}
 
+[Route("api/Valera")]
+[Authorize(Policy = AppPolicies.CanAllActionsWithValeras)]
+public class ValeraControllerAdmin([FromKeyedServices("valeraServiceAdmin")] IValeraService service) : BaseValeraController(service)
+{
     [HttpGet("{id:int}")]
     public ActionResult<Valera> GetById(int id)
     {

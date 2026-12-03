@@ -39,7 +39,9 @@ builder.Services.AddSwaggerGen(options =>
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("ConnectDB")));
 
-builder.Services.AddScoped<IValeraService, ValeraService>();
+builder.Services.AddKeyedScoped<IValeraService, ValeraServiceAdmin>("valeraServiceAdmin");
+builder.Services.AddKeyedScoped<IValeraService, ValeraServiceUser>("valeraServiceUser");
+
 builder.Services.AddScoped<IValeraRepository, ValeraRepository>();
 
 builder.Services.AddScoped<IAuthRepository, AuthRepository>();
@@ -55,6 +57,9 @@ builder.Services.AddCors(options =>
               .AllowAnyHeader();
     });
 });
+
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
 
 var jwtSection = builder.Configuration.GetSection("Jwt");
 var jwtOptions = jwtSection.Get<JwtOptions>() ?? new JwtOptions();
