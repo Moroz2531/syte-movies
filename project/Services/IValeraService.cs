@@ -7,7 +7,7 @@ public interface IValeraService
 {
     OpResult<Valera> GetById(int id);
     OpResult<List<Valera>> GetAll();
-    OpResult<int> Create(Valera valera);
+    OpResult<int> Create(CreateRequest req);
     OpResult<int> Work(UpdateValeraRequest req);
     OpResult<int> Meditate(UpdateValeraRequest req);
     OpResult<int> DrinkAndWatchSerial(UpdateValeraRequest req);

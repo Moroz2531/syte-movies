@@ -12,7 +12,7 @@ namespace web_dotnet.Controllers;
 public class ValeraController([FromKeyedServices("valeraServiceUser")] IValeraService service) : BaseValeraController(service)
 {
     [HttpPost()]
-    public ActionResult<int> Create([FromBody] Valera valera)
+    public ActionResult<int> Create([FromBody] CreateRequest valera)
     {
         var result = _service.Create(valera);
 

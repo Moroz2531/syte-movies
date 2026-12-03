@@ -26,7 +26,10 @@ public class Valera
 
     public int Id { get; private set; }
 
+    [JsonIgnore]
     public int UserId { get; set; }
+
+    [JsonIgnore]
     public User User { get; set; } = null!;
 
     public string Name

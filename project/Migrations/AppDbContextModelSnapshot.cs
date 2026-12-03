@@ -80,9 +80,30 @@ namespace web_dotnet.Migrations
                     b.Property<int>("Tire")
                         .HasColumnType("integer");
 
+                    b.Property<int>("UserId")
+                        .HasColumnType("integer");
+
                     b.HasKey("Id");
 
+                    b.HasIndex("UserId");
+
                     b.ToTable("Marginals");
+                });
+
+            modelBuilder.Entity("web_dotnet.Models.Valera", b =>
+                {
+                    b.HasOne("web_dotnet.Models.User", "User")
+                        .WithMany("Marginals")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("web_dotnet.Models.User", b =>
+                {
+                    b.Navigation("Marginals");
                 });
 #pragma warning restore 612, 618
         }

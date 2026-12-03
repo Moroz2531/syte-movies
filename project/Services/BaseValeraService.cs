@@ -10,14 +10,16 @@ public abstract class BaseValeraService : IValeraService
 
     protected BaseValeraService(IValeraRepository rep) => _rep = rep;
 
-    public OpResult<int> Create(Valera valera)
+    public OpResult<int> Create(CreateRequest req)
     {
-        if (string.IsNullOrEmpty(valera.Name))
+        if (string.IsNullOrEmpty(req.Name))
             return OpResult<int>.Forbidden();
 
+        var valera = new Valera(req.Name, req.Health, req.Mana, req.Tire, req.Cheerful, req.Money);
+
         _rep.Add(valera);
-        if (_rep.SaveChanges() == false)
-            return OpResult<int>.Error();
+        _rep.SaveChanges();
+
         return OpResult<int>.Ok(valera.Id);
     }
 

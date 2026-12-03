@@ -12,24 +12,6 @@ namespace web_dotnet.Migrations
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.CreateTable(
-                name: "Marginals",
-                columns: table => new
-                {
-                    Id = table.Column<int>(type: "integer", nullable: false)
-                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
-                    Name = table.Column<string>(type: "text", nullable: false),
-                    Health = table.Column<int>(type: "integer", nullable: false),
-                    Mana = table.Column<int>(type: "integer", nullable: false),
-                    Cheerful = table.Column<int>(type: "integer", nullable: false),
-                    Tire = table.Column<int>(type: "integer", nullable: false),
-                    Money = table.Column<int>(type: "integer", nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_Marginals", x => x.Id);
-                });
-
-            migrationBuilder.CreateTable(
                 name: "Users",
                 columns: table => new
                 {
@@ -44,6 +26,36 @@ namespace web_dotnet.Migrations
                 {
                     table.PrimaryKey("PK_Users", x => x.Id);
                 });
+
+            migrationBuilder.CreateTable(
+                name: "Marginals",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "integer", nullable: false)
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                    UserId = table.Column<int>(type: "integer", nullable: false),
+                    Name = table.Column<string>(type: "text", nullable: false),
+                    Health = table.Column<int>(type: "integer", nullable: false),
+                    Mana = table.Column<int>(type: "integer", nullable: false),
+                    Cheerful = table.Column<int>(type: "integer", nullable: false),
+                    Tire = table.Column<int>(type: "integer", nullable: false),
+                    Money = table.Column<int>(type: "integer", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Marginals", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_Marginals_Users_UserId",
+                        column: x => x.UserId,
+                        principalTable: "Users",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Marginals_UserId",
+                table: "Marginals",
+                column: "UserId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Users_Email",
