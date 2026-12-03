@@ -8,14 +8,12 @@ using web_dotnet.Services;
 namespace web_dotnet.Controllers;
 
 [Route("api/Valera/my")]
-public class ValeraControllerUsers : BaseValeraController
+public class ValeraControllerUsers(IValeraService service) : BaseValeraController(service)
 {
-    public ValeraController(IValeraService service) : base(service) {}
-
     [HttpGet("{id:int}")]
     public ActionResult<Valera> GetById(int id)
     {
-        var result = _service.GetById(id);
+        var result = _service.MyGetById(id);
 
         return result.Status switch
         {
@@ -29,7 +27,7 @@ public class ValeraControllerUsers : BaseValeraController
     [HttpGet()]
     public ActionResult<Valera> GetAll()
     {
-        var result = _service.GetAll();
+        var result = _service.MyGetAll();
 
         return result.Status switch
         {
@@ -40,52 +38,40 @@ public class ValeraControllerUsers : BaseValeraController
 
     [HttpPut("{id:int}/[action]")]
     public IActionResult Work(int id) =>
-        GetStatusAct(_service.Work(new UpdateValeraRequest(id)));
+        GetStatusAct(_service.MyWork(new UpdateValeraRequest(id)));
 
     [HttpPut("{id:int}/[action]")]
     public IActionResult Meditate(int id) =>
-        GetStatusAct(_service.Meditate(new UpdateValeraRequest(id)));
+        GetStatusAct(_service.MyMeditate(new UpdateValeraRequest(id)));
 
     [HttpPut("{id:int}/[action]")]
     public IActionResult DrinkAndWatchSerial(int id) =>
-        GetStatusAct(_service.DrinkAndWatchSerial(new UpdateValeraRequest(id)));
+        GetStatusAct(_service.MyDrinkAndWatchSerial(new UpdateValeraRequest(id)));
 
     [HttpPut("{id:int}/[action]")]
     public IActionResult GoBar(int id) =>
-        GetStatusAct(_service.GoBar(new UpdateValeraRequest(id)));
+        GetStatusAct(_service.MyGoBar(new UpdateValeraRequest(id)));
 
     [HttpPut("{id:int}/[action]")]
     public IActionResult DrinkWithMarginals(int id) =>
-        GetStatusAct(_service.DrinkWithMarginals(new UpdateValeraRequest(id)));
+        GetStatusAct(_service.MyDrinkWithMarginals(new UpdateValeraRequest(id)));
 
     [HttpPut("{id:int}/[action]")]
     public IActionResult SingInMetro(int id) =>
-        GetStatusAct(_service.SingInMetro(new UpdateValeraRequest(id)));
+        GetStatusAct(_service.MySingInMetro(new UpdateValeraRequest(id)));
 
     [HttpPut("{id:int}/[action]")]
     public IActionResult Sleep(int id) => 
-        GetStatusAct(_service.Sleep(new UpdateValeraRequest(id)));
+        GetStatusAct(_service.MySleep(new UpdateValeraRequest(id)));
     
     [HttpDelete()]
     public IActionResult Delete(int id)
     {
-        var result = _service.Delete(id);
+        var result = _service.MyDelete(id);
 
         return result.Status switch
         {
             OpStatus.Ok => Ok(result.Value),
-            OpStatus.NotFound => NotFound(),
-            OpStatus.Error => BadRequest(),
-            _ => StatusCode(500)
-        };
-    }
-
-    private StatusCodeResult GetStatusAct(OpResult<int> result)
-    {
-        return result.Status switch
-        {
-            OpStatus.Ok => NoContent(),
-            OpStatus.Forbid => StatusCode(403),
             OpStatus.NotFound => NotFound(),
             OpStatus.Error => BadRequest(),
             _ => StatusCode(500)

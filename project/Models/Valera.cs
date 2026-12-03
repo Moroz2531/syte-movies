@@ -26,6 +26,9 @@ public class Valera
 
     public int Id { get; private set; }
 
+    public int UserId { get; set; }
+    public User User { get; set; } = null!;
+
     public string Name
     {
         get => name;

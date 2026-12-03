@@ -10,10 +10,8 @@ namespace web_dotnet.Controllers;
 
 [Route("api/Valera")]
 [Authorize(Policy = AppPolicies.CanAllActionsWithValeras)]
-public class ValeraController : BaseValeraController
+public class ValeraController(IValeraService service) : BaseValeraController(service)
 {
-    public ValeraController(IValeraService service) : base(service) {}
-
     [HttpGet("{id:int}")]
     public ActionResult<Valera> GetById(int id)
     {
@@ -76,18 +74,6 @@ public class ValeraController : BaseValeraController
         return result.Status switch
         {
             OpStatus.Ok => Ok(result.Value),
-            OpStatus.NotFound => NotFound(),
-            OpStatus.Error => BadRequest(),
-            _ => StatusCode(500)
-        };
-    }
-
-    private StatusCodeResult GetStatusAct(OpResult<int> result)
-    {
-        return result.Status switch
-        {
-            OpStatus.Ok => NoContent(),
-            OpStatus.Forbid => StatusCode(403),
             OpStatus.NotFound => NotFound(),
             OpStatus.Error => BadRequest(),
             _ => StatusCode(500)

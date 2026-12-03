@@ -22,5 +22,13 @@ public class AppDbContext : DbContext
 
             e.HasIndex(u => u.Email).IsUnique();
         });
+
+        modelBuilder.Entity<Valera>(e =>
+        {
+            e.HasOne(v => v.User)
+             .WithMany(u => u.Marginals)
+             .HasForeignKey(v => v.UserId)
+             .OnDelete(DeleteBehavior.Cascade);
+        });
     }
 }
