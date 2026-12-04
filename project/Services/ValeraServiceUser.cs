@@ -6,12 +6,7 @@ namespace web_dotnet.Services;
 
 public class ValeraServiceUser : BaseValeraService
 {
-    private readonly ICurrentUserService _curUser;
-
-    public ValeraServiceUser(IValeraRepository rep, ICurrentUserService curUser) : base(rep)
-    {
-        _curUser = curUser;
-    }
+    public ValeraServiceUser(IValeraRepository rep, ICurrentUserService curUser) : base(rep, curUser) {}
 
     public override OpResult<Valera> GetById(int id)
     {

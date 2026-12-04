@@ -7,8 +7,13 @@ namespace web_dotnet.Services;
 public abstract class BaseValeraService : IValeraService
 {
     protected readonly IValeraRepository _rep;
+    protected readonly ICurrentUserService _curUser;
 
-    protected BaseValeraService(IValeraRepository rep) => _rep = rep;
+    protected BaseValeraService(IValeraRepository rep, ICurrentUserService curUser) 
+    {
+        _rep = rep;
+        _curUser = curUser;
+    }
 
     public OpResult<int> Create(CreateRequest req)
     {
@@ -16,6 +21,7 @@ public abstract class BaseValeraService : IValeraService
             return OpResult<int>.Forbidden();
 
         var valera = new Valera(req.Name, req.Health, req.Mana, req.Tire, req.Cheerful, req.Money);
+        valera.UserId = _curUser.GetUserId();
 
         _rep.Add(valera);
         _rep.SaveChanges();
