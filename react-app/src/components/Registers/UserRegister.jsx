@@ -44,7 +44,7 @@ const UserRegister = () => {
                 onChange={e => setPassword(e.target.value)}
             />
             <button 
-            className="mt-4 hover:bg-neutral-700/50 border border-neutral-800 hover:border-neutral-700 p-2 rounded-xl"
+            className="mt-4 hover:bg-neutral-700/50 border border-neutral-800 p-2 rounded-xl"
             type="submit"
             onClick={handleCreate}
             >
