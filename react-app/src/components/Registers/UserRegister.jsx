@@ -6,11 +6,11 @@ const UserRegister = () => {
     const [password, setPassword] = useState("")
     const [username, setUsername] = useState("")
 
-    const handleCreate = (e) => {
+    const handleCreate = async (e) => {
         e.preventDefault()
 
         try {
-            api.registerUser({ email, username, password })
+            await api.registerUser({ email, username, password })
 
             window.history.pushState({}, "", "/api/auth/login")
             window.dispatchEvent(new PopStateEvent("popstate"))

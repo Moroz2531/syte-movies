@@ -5,11 +5,11 @@ const UserLogin = () => {
     const [email, setEmail] = useState("")
     const [password, setPassword] = useState("")
 
-    const handleLogin = (e) => {
+    const handleLogin = async (e) => {
         e.preventDefault()
 
         try {
-            const data = api.loginUser({ email, password })
+            const data = await api.loginUser({ email, password })
             const token = data.token ?? data.Token
 
             localStorage.setItem("token", token)
