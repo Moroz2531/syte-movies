@@ -80,7 +80,7 @@ const CreateValeraForm = () => {
                 </div>
                 <div>
                     <button
-                        className="mt-4 hover:bg-neutral-700/50 border border-dashed border-neutral-800 hover:border-neutral-700 p-2 rounded-xl duration-200 w-full"
+                        className="mt-4 hover:bg-neutral-700/50 border border-neutral-800 p-2 rounded-xl w-full"
                         onClick={(e) => handleCreateValera(e)}
                     >
                         создать

@@ -1,11 +1,18 @@
 const URL = "";
 const BASE_ROUTE = "/api/Valera";
 
+const getValeraRoute = () =>
+  window.location.pathname.startsWith("/api/valera/my")
+    ? `${BASE_ROUTE}/my`
+    : BASE_ROUTE;
+
 function request(endpoint, options = {}) {
   const url = `${URL}${endpoint}`;
+  const token = localStorage.getItem("token");
 
   const headers = {
     "Content-Type": "application/json",
+    ...(token ? { Authorization: `Bearer ${token}` } : {}),
     ...options.headers,
   };
 
@@ -45,8 +52,8 @@ function request(endpoint, options = {}) {
 }
 
 export const api = {
-  getValeras: () => request(`${BASE_ROUTE}`),
-  getValeraById: (id) => request(`${BASE_ROUTE}/${id}`),
+  getValeras: () => request(getValeraRoute()),
+  getValeraById: (id) => request(`${getValeraRoute()}/${id}`),
 
   createValera: (valeraData) =>
     request(`${BASE_ROUTE}`, {
@@ -55,13 +62,13 @@ export const api = {
     }),
 
   registerUser: (userData) =>
-    request(`${BASE_ROUTE}/api/auth/register`, {
+    request("/api/auth/register", {
       method: "POST",
       body: userData,
     }),
 
-  welcomeUser: (userData) =>
-    request(`${BASE_ROUTE}/api/auth/login`, {
+  loginUser: (userData) =>
+    request("/api/auth/login", {
       method: "POST",
       body: userData,
     }),
@@ -72,31 +79,31 @@ export const api = {
     }),
 
   workValera: (id) =>
-    request(`${BASE_ROUTE}/${id}/Work`, {
+    request(`${getValeraRoute()}/${id}/Work`, {
       method: "PUT",
     }),
   meditateValera: (id) =>
-    request(`${BASE_ROUTE}/${id}/Meditate`, {
+    request(`${getValeraRoute()}/${id}/Meditate`, {
       method: "PUT",
     }),
   drinkAndWatchSerialValera: (id) =>
-    request(`${BASE_ROUTE}/${id}/DrinkAndWatchSerial`, {
+    request(`${getValeraRoute()}/${id}/DrinkAndWatchSerial`, {
       method: "PUT",
     }),
   goBarValera: (id) =>
-    request(`${BASE_ROUTE}/${id}/GoBar`, {
+    request(`${getValeraRoute()}/${id}/GoBar`, {
       method: "PUT",
     }),
   drinkWithMarginalsValera: (id) =>
-    request(`${BASE_ROUTE}/${id}/DrinkWithMarginals`, {
+    request(`${getValeraRoute()}/${id}/DrinkWithMarginals`, {
       method: "PUT",
     }),
   singInMetroValera: (id) =>
-    request(`${BASE_ROUTE}/${id}/SingInMetro`, {
+    request(`${getValeraRoute()}/${id}/SingInMetro`, {
       method: "PUT",
     }),
   sleepValera: (id) =>
-    request(`${BASE_ROUTE}/${id}/Sleep`, {
+    request(`${getValeraRoute()}/${id}/Sleep`, {
       method: "PUT",
     }),
 };

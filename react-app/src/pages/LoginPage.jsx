@@ -1,7 +1,7 @@
-import { useState } from "react"
+import UserLogin from "../components/Registers/UserLogin"
 
 const LoginPage = () => {
-    useState ("")
+    return <UserLogin />
 }
 
 export default LoginPage

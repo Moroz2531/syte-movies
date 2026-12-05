@@ -16,8 +16,13 @@ export default defineConfig({
       interval: 200,
     },
     proxy: {
-      '/api/Valera': {
+      '/api': {
         target: 'http://server:5092',
+        bypass: (req) => {
+          if (req.headers.accept?.includes('text/html')) {
+            return '/index.html'
+          }
+        }
       }
     }
   },

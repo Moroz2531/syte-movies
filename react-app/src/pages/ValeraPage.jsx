@@ -23,12 +23,12 @@ return (
     ) : (
         <div className="flex p-2 items-center">
             <p className="pr-2 whitespace-nowrap">{name}</p> 
-            <div className="relative w-full bg-neutral-600 rounded-full h-6 dark:bg-gray-700 overflow-hidden flex items-center justify-center">
+            <div className="relative w-full bg-neutral-600 rounded-full h-6 overflow-hidden flex items-center justify-center">
                 <div 
-                    className="absolute left-0 top-0 bg-neutral-300 h-6 rounded-full transition-all duration-300 ease-out" 
+                    className="absolute left-0 top-0 bg-neutral-300 h-6 rounded-full transition-all ease-out" 
                     style={{ width: `${clampedPercentage}%` }}
                 ></div>
-                <span className="relative z-10 text-xs font-semibold text-white mix-blend-difference">
+                <span className="relative z-10 text-xs text-white mix-blend-difference">
                     {value}
                 </span>
             </div>
@@ -60,10 +60,14 @@ const ValeraActionBar = (props) => {
         setLoading
      } = props
 
-    const handleAction = ( putData ) => {
-        console.log('сработал handleAction')
-        putData(params.id)
-        setLoading(true)
+    const handleAction = async ( putData ) => {
+        try {
+            await putData(params.id)
+        } catch (error) {
+            console.error(error.message)
+        } finally {
+            setLoading(true)
+        }
     }
 
     const isDisabledWork = valera.tire >= 10 | valera.mana >= 50
@@ -89,8 +93,7 @@ const ValeraActionBar = (props) => {
                 <div key={action.name}>
                     <button
                         disabled={action.isDisabled}
-                        className="mt-4 hover:bg-neutral-700/50 border border-dashed border-neutral-700 hover:border-neutral-600 p-2 rounded-xl duration-200 w-full overflow-hidden
-                                   disabled:opacity-10"
+                        className="mt-4 hover:bg-neutral-700/50 border border-neutral-700 p-2 rounded-xl w-full overflow-hidden disabled:opacity-10"
                         onClick={() => handleAction(action.handle)}
                     >
                         {action.name}
