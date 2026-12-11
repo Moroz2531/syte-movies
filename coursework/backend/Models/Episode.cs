@@ -1,14 +1,14 @@
 namespace backend.Models;
 
-public class Episode(int serialId, int seasonNumber, int episodeNumber, string path)
+public class Episode(int seasonId, int episodeNumber, string name)
 {
     public int Id { get; set; }
 
-    public int SerialId { get; private set; } = serialId;
-
-    public int SeasonNumber { get; private set; } = seasonNumber;
+    public int SeasonId { get; private set; } = seasonId;
 
     public int EpisodeNumber { get; private set; } = episodeNumber;
 
-    public string Path { get; private set; } = path;
+    public string Name { get; private set; } = name;
+
+    public Season Season { get; private set; } = null!;
 }

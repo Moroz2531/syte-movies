@@ -1,6 +1,6 @@
 namespace backend.Models;
 
-public class Serials(int storageId, string name, string path)
+public class Serial(int storageId, string name)
 {
     public int Id { get; set; }
 
@@ -8,5 +8,5 @@ public class Serials(int storageId, string name, string path)
 
     public string Name { get; private set; } = name;
 
-    public string Path { get; private set; } = path;
+    public List<Season> Seasons { get; private set; } = [];
 }
