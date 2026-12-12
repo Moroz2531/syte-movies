@@ -1,4 +1,6 @@
+using backend.Data;
 using backend.Services;
+using Microsoft.EntityFrameworkCore;
 using Minio;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -12,6 +14,13 @@ builder.Services.AddMinio(static client => client
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options
+        .UseNpgsql(connectionString)
+        .AddInterceptors(new SkipLockedInterceptor()));
+        
 builder.Services.AddScoped<IFileStorageService, FileStorageService>();
 
 var app = builder.Build();
