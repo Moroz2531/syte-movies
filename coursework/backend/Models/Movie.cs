@@ -1,6 +1,6 @@
-namespace backend.Models;
+using backend.DTOs;
 
-public record ParamObjectMovie(string Title, string Icon, string Description, string? Video = null);
+namespace backend.Models;
 
 public class Movie(ParamObjectMovie param)
 {

@@ -1,12 +1,16 @@
+using backend.DTOs;
+
 namespace backend.Models;
 
-public class Serial(int storageId, string name)
+public class Serial(ParamObjectSerial param)
 {
     public int Id { get; set; }
 
-    public int StorageId { get; private set; } = storageId;
+    public string Title { get; private set; } = param.Title;
 
-    public string Name { get; private set; } = name;
+    public string Icon { get; private set; } = param.Icon;
+
+    public string Description { get; private set; } = param.Description;
 
     public List<Season> Seasons { get; private set; } = [];
 }

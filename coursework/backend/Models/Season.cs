@@ -1,14 +1,20 @@
+using backend.DTOs;
+
 namespace backend.Models;
 
-public class Season(int serialId, int seasonNumber, string name)
+public class Season(int serialId, ParamObjectSeason param)
 {
     public int Id { get; set; }
 
     public int SerialId { get; private set; } = serialId;
 
-    public int SeasonNumber { get; private set; } = seasonNumber;
+    public int SeasonNumber { get; private set; } = param.SeasonNumber;
 
-    public string Name { get; private set; } = name;
+    public string? Title { get; private set; } = param.Title;
+
+    public string? Icon { get; private set; } = param.Icon;
+
+    public string? Description { get; private set; } = param.Description;
 
     public Serial Serial { get; private set; } = null!;
     public List<Episode> Episodes { get; private set; } = [];
