@@ -9,4 +9,5 @@ public interface ISerialRepository
     Task AddAsync(Serial serial, CancellationToken cancellationToken = default);
     Task SaveChangesAsync(CancellationToken cancellationToken = default);
     Task DeleteAsync(int id, CancellationToken cancellationToken = default);
+    Task UpdateAsync(Serial serial, CancellationToken cancellationToken = default);
 }

@@ -13,4 +13,11 @@ public class Serial(ParamObjectSerial param)
     public string Description { get; private set; } = param.Description;
 
     public List<Season> Seasons { get; private set; } = [];
+
+    public void UpdateInfo(string? title = null, string? icon = null, string? description = null)
+    {
+        Title = title ?? Title;
+        Icon = icon ?? Icon;
+        Description = description ?? Description;
+    }
 }

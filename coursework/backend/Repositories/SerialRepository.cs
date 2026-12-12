@@ -33,4 +33,10 @@ public class SerialRepository(AppDbContext context) : ISerialRepository
     {
         await _context.Serials.Where(s => s.Id == id).ExecuteDeleteAsync(cancellationToken);
     }
+
+    public async Task UpdateAsync(Serial serial, CancellationToken cancellationToken = default)
+    {
+        _context.Serials.Update(serial);
+        await _context.SaveChangesAsync(cancellationToken);
+    }
 }
