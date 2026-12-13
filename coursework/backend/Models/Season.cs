@@ -20,4 +20,18 @@ public class Season(int serialId, ParamObjectSeason param)
 
     public Serial Serial { get; private set; } = null!;
     public List<Episode> Episodes { get; private set; } = [];
+
+    public void UpdateInfo(int seasonNumber, string? title, string? icon, string? description)
+    {
+        SeasonNumber = seasonNumber;
+
+        if (title is not null)
+            Title = title;
+
+        if (icon is not null)
+            Icon = icon;
+
+        if (description is not null)
+            Description = description;
+    }
 }

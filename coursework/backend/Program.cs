@@ -37,6 +37,8 @@ builder.Services.AddScoped<IOutboxMessageRepository, OutboxMessageRepository>();
 
 builder.Services.AddScoped<IMovieService, MovieService>();
 builder.Services.AddScoped<ISerialService, SerialService>();
+builder.Services.AddScoped<ISeasonService, SeasonService>();
+builder.Services.AddScoped<IEpisodeService, EpisodeService>();
 
 builder.Services.AddHostedService<OutboxProcessor>();
 

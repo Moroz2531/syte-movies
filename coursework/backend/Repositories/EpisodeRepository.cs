@@ -10,7 +10,7 @@ public class EpisodeRepository(AppDbContext context) : IEpisodeRepository
 
     public async Task<Episode?> GetEpisodeAsync(int id, CancellationToken cancellationToken = default)
     {
-        return await _context.Episodes.AsNoTracking().FirstOrDefaultAsync(e => e.Id == id, cancellationToken);
+        return await _context.Episodes.AsNoTracking().FirstOrDefaultAsync(episode => episode.Id == id, cancellationToken);
     }
 
     public async Task<List<Episode>> GetAllAsync(CancellationToken cancellationToken = default)
@@ -21,16 +21,25 @@ public class EpisodeRepository(AppDbContext context) : IEpisodeRepository
     public async Task AddAsync(Episode episode, CancellationToken cancellationToken = default)
     {
         await _context.Episodes.AddAsync(episode, cancellationToken);
-        await _context.SaveChangesAsync(cancellationToken);
     }
 
-    public async Task SaveChangesAsync(CancellationToken cancellationToken = default)
+    public async Task UpdateAsync(Episode episode, CancellationToken cancellationToken = default)
     {
-        await _context.SaveChangesAsync(cancellationToken);
+        var existing = await _context.Episodes.FirstOrDefaultAsync(e => e.Id == episode.Id, cancellationToken);
+
+        if (existing is null)
+            return;
+
+        _context.Entry(existing).CurrentValues.SetValues(episode);
     }
 
-    public async Task DeleteAsync(int id, CancellationToken cancellationToken = default)
+    public async Task DeleteAsync(Episode episode, CancellationToken cancellationToken = default)
     {
-        await _context.Episodes.Where(e => e.Id == id).ExecuteDeleteAsync(cancellationToken);
+        var existing = await _context.Episodes.FirstOrDefaultAsync(e => e.Id == episode.Id, cancellationToken);
+
+        if (existing is null)
+            return;
+
+        _context.Episodes.Remove(existing);
     }
 }
