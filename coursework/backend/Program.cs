@@ -1,15 +1,21 @@
 using backend.Data;
 using backend.Repositories;
 using backend.Services;
+using backend.Applications;
 using Microsoft.EntityFrameworkCore;
 using Minio;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddMinio(static client => client
-    .WithEndpoint("192.168.56.3:9000")
-    .WithCredentials("admin", "password123")
-    .WithSSL(false)
+var minioOptions = builder.Configuration
+    .GetSection(MinioOptions.SectionName)
+    .Get<MinioOptions>()
+    ?? throw new InvalidOperationException("configuration minio not found");
+
+builder.Services.AddMinio(client => client
+    .WithEndpoint(minioOptions.Endpoint)
+    .WithCredentials(minioOptions.AccessKey, minioOptions.SecretKey)
+    .WithSSL(minioOptions.UseSSL)
     .Build());
 
 builder.Services.AddControllers();
