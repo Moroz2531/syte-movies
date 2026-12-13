@@ -21,6 +21,16 @@ builder.Services.AddMinio(client => client
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowReactApp", policy =>
+    {
+        policy.WithOrigins("http://localhost:5173", "http://web:5173")
+            .AllowAnyMethod()
+            .AllowAnyHeader();
+    });
+});
+
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 
 builder.Services.AddDbContext<AppDbContext>(options =>
@@ -49,6 +59,9 @@ builder.Services.AddScoped<IEpisodeService, EpisodeService>();
 builder.Services.AddHostedService<OutboxProcessor>();
 
 var app = builder.Build();
+
+app.UseRouting();
+app.UseCors("AllowReactApp");
 
 if (app.Environment.IsDevelopment())
 {
