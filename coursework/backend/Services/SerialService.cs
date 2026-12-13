@@ -1,17 +1,21 @@
+using backend.Data;
 using backend.DTOs;
 using backend.Models;
 using backend.Repositories;
-using CommunityToolkit.HighPerformance.Helpers;
 
 namespace backend.Services;
 
-public class SerialService(ISerialRepository serialRepository, IFileStorageService storage) : ISerialService
+public class SerialService(
+    ISerialRepository serialRepository,
+    IOutboxMessageRepository outboxRepository,
+    IUnitOfWork unitOfWork,
+    IFileStorageService storage) : ISerialService
 {
     public async Task<List<SerialGetAllResponse>> GetAllAsync(CancellationToken ct)
     {
-        var serial = await serialRepository.GetAllAsync(ct);
+        var serials = await serialRepository.GetAllAsync(ct);
 
-        return [.. serial.Select(s => new SerialGetAllResponse(s.Id, s.Title))];
+        return [.. serials.Select(serial => new SerialGetAllResponse(serial.Id, serial.Title))];
     }
 
     public async Task<Result<SerialGetOneResponse>> GetByIdAsync(int id, CancellationToken ct)
@@ -21,7 +25,9 @@ public class SerialService(ISerialRepository serialRepository, IFileStorageServi
         if (serial is null)
             return Result<SerialGetOneResponse>.Failure("serial not found");
 
-        var result = new SerialGetOneResponse(serial.Description, [.. serial.Seasons.Select(s => new SeasonGetAllResponse(s.Id, s.Title ?? ""))]);
+        var result = new SerialGetOneResponse(
+            serial.Description,
+            [.. serial.Seasons.Select(season => new SeasonGetAllResponse(season.Id, season.Title ?? string.Empty))]);
 
         return Result<SerialGetOneResponse>.Success(result);
     }
@@ -37,6 +43,7 @@ public class SerialService(ISerialRepository serialRepository, IFileStorageServi
         var serial = new Serial(new ParamObjectSerial(req.Title, posterParams.ObjectName, descriptionParams.ObjectName));
 
         await serialRepository.AddAsync(serial, ct);
+        await unitOfWork.SaveChangesAsync(ct);
     }
 
     public async Task<Result<bool>> UpdateSerial(UpdateInfoSerialRequest req, CancellationToken ct)
@@ -52,23 +59,35 @@ public class SerialService(ISerialRepository serialRepository, IFileStorageServi
         await storage.UploadFileAsync(posterParams, ct);
         await storage.UploadFileAsync(descriptionParams, ct);
 
-        var oldPoster = serial.Icon;
-        var oldDescription = serial.Description;
+        var replacedObjectNames = new List<string?> { serial.Icon, serial.Description };
 
         serial.UpdateInfo(req.Info.Title, posterParams.ObjectName, descriptionParams.ObjectName);
-        
-        await serialRepository.UpdateAsync(serial, ct);
 
-        await storage.DeleteFileAsync(oldPoster, ct);
-        await storage.DeleteFileAsync(oldDescription, ct);
+        await serialRepository.UpdateAsync(serial, ct);
+        await outboxRepository.AddMessagesAsync(OutboxMessage.DeleteFiles(replacedObjectNames), ct);
+        await unitOfWork.SaveChangesAsync(ct);
 
         return Result<bool>.Success(true);
     }
 
     public async Task DeleteSerial(int id, CancellationToken ct)
     {
-        await serialRepository.DeleteAsync(id, ct);
+        var serial = await serialRepository.GetSerialAsync(id, ct);
 
-        // реализовать outbox.
+        if (serial is null)
+            return;
+
+        var objectNames = new List<string?> { serial.Icon, serial.Description };
+
+        foreach (var season in serial.Seasons)
+        {
+            objectNames.Add(season.Icon);
+            objectNames.Add(season.Description);
+            objectNames.AddRange(season.Episodes.Select(episode => episode.Video));
+        }
+
+        await serialRepository.DeleteAsync(serial, ct);
+        await outboxRepository.AddMessagesAsync(OutboxMessage.DeleteFiles(objectNames), ct);
+        await unitOfWork.SaveChangesAsync(ct);
     }
 }

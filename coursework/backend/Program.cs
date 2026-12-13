@@ -1,4 +1,5 @@
 using backend.Data;
+using backend.Repositories;
 using backend.Services;
 using Microsoft.EntityFrameworkCore;
 using Minio;
@@ -20,8 +21,24 @@ builder.Services.AddDbContext<AppDbContext>(options =>
     options
         .UseNpgsql(connectionString)
         .AddInterceptors(new SkipLockedInterceptor()));
-        
+
+builder.Services.AddScoped<IUnitOfWork>(sp => sp.GetRequiredService<AppDbContext>());
+
+builder.Services.Configure<OutboxOptions>(
+    builder.Configuration.GetSection(OutboxOptions.SectionName));
+
 builder.Services.AddScoped<IFileStorageService, FileStorageService>();
+
+builder.Services.AddScoped<IMovieRepository, MovieRepository>();
+builder.Services.AddScoped<ISerialRepository, SerialRepository>();
+builder.Services.AddScoped<ISeasonRepository, SeasonRepository>();
+builder.Services.AddScoped<IEpisodeRepository, EpisodeRepository>();
+builder.Services.AddScoped<IOutboxMessageRepository, OutboxMessageRepository>();
+
+builder.Services.AddScoped<IMovieService, MovieService>();
+builder.Services.AddScoped<ISerialService, SerialService>();
+
+builder.Services.AddHostedService<OutboxProcessor>();
 
 var app = builder.Build();
 

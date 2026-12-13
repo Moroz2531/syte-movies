@@ -1,8 +1,16 @@
-namespace backend.Data;
+using backend.Models;
+
+namespace backend.Repositories;
 
 public interface IOutboxMessageRepository
 {
-    Task AddMessageAsync(OutboxMessage message, CancellationToken ct);
-    Task HandleNewMessagesAsync(Action<List<OutboxMessage>, CancellationToken> handler, CancellationToken ct);
-    Task<int> DeleteMessageAsync(TimeSpan ts, CancellationToken ct);
+    Task AddMessagesAsync(IReadOnlyCollection<OutboxMessage> messages, CancellationToken ct);
+
+    Task HandleNewMessagesAsync(
+        Func<List<OutboxMessage>, CancellationToken, Task> handler,
+        int batchSize,
+        int maxAttempts,
+        CancellationToken ct);
+
+    Task<int> DeleteMessageAsync(TimeSpan retention, CancellationToken ct);
 }

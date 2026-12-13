@@ -4,6 +4,8 @@ namespace backend.Models;
 
 public class Movie(ParamObjectMovie param)
 {
+    private Movie() : this(new ParamObjectMovie(string.Empty, string.Empty, string.Empty)) { }
+
     public int Id { get; set; }
 
     public string Title { get; private set; } = param.Title;
@@ -12,5 +14,10 @@ public class Movie(ParamObjectMovie param)
 
     public string DescriptionObjectName { get; private set; } = param.Description;
 
-    public string? VideoObjectName { get; set; } = param.Video;
+    public string? VideoObjectName { get; private set; } = param.Video;
+
+    public void ChangeVideo(string objectName)
+    {
+        VideoObjectName = objectName;
+    }
 }

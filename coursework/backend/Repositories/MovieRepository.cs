@@ -10,7 +10,7 @@ public class MovieRepository(AppDbContext context) : IMovieRepository
 
     public async Task<Movie?> GetMovieAsync(int id, CancellationToken cancellationToken = default)
     {
-        return await _context.Movies.AsNoTracking().FirstOrDefaultAsync(m => m.Id == id, cancellationToken);
+        return await _context.Movies.AsNoTracking().FirstOrDefaultAsync(movie => movie.Id == id, cancellationToken);
     }
 
     public async Task<List<Movie>> GetAllAsync(CancellationToken cancellationToken = default)
@@ -18,31 +18,28 @@ public class MovieRepository(AppDbContext context) : IMovieRepository
         return await _context.Movies.AsNoTracking().ToListAsync(cancellationToken);
     }
 
-    public async Task UploadAsync(Movie movie, CancellationToken cancellationToken = default)
-    {
-        await _context.Movies
-            .Where(m => m.Id == movie.Id)
-            .ExecuteUpdateAsync(s => s
-                .SetProperty(m => m.Title, movie.Title)
-                .SetProperty(m => m.IconObjectName, movie.IconObjectName)
-                .SetProperty(m => m.DescriptionObjectName, movie.DescriptionObjectName)
-                .SetProperty(m => m.VideoObjectName, movie.VideoObjectName)
-                , cancellationToken);
-    }
-
     public async Task AddAsync(Movie movie, CancellationToken cancellationToken = default)
     {
         await _context.Movies.AddAsync(movie, cancellationToken);
-        await _context.SaveChangesAsync(cancellationToken);
     }
 
-    public async Task SaveChangesAsync(CancellationToken cancellationToken = default)
+    public async Task UpdateAsync(Movie movie, CancellationToken cancellationToken = default)
     {
-        await _context.SaveChangesAsync(cancellationToken);
+        var existing = await _context.Movies.FirstOrDefaultAsync(m => m.Id == movie.Id, cancellationToken);
+
+        if (existing is null)
+            return;
+
+        _context.Entry(existing).CurrentValues.SetValues(movie);
     }
 
-    public async Task DeleteAsync(int id, CancellationToken cancellationToken = default)
+    public async Task DeleteAsync(Movie movie, CancellationToken cancellationToken = default)
     {
-        await _context.Movies.Where(m => m.Id == id).ExecuteDeleteAsync(cancellationToken);
+        var existing = await _context.Movies.FirstOrDefaultAsync(m => m.Id == movie.Id, cancellationToken);
+
+        if (existing is null)
+            return;
+
+        _context.Movies.Remove(existing);
     }
 }

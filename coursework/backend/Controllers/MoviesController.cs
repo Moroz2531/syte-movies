@@ -35,7 +35,7 @@ public class MoviesController(IMovieService movieService) : ControllerBase
         if (request.Poster.Length == 0 || request.Description.Length == 0)
             return BadRequest("the poster or decription files has a size of zero");
 
-        if (request.Video != null && request.Video.Length == 0)
+        if (request.Video is { Length: 0 })
             return BadRequest("the video file has a size of zero");
 
         var result = await movieService.CreateMovie(request, ct);

@@ -13,10 +13,11 @@ public class UploadFileParameters
 
         var folder = ext switch
         {
-            ".mp4" or ".mkv" or ".avi" => "videos",
+            ".mp4" or ".mkv" or ".avi" or ".mov" or ".webm" => "videos",
             ".txt" or ".srt" or ".json" => "texts",
+            ".png" or ".jpg" or ".jpeg" or ".webp" or ".gif" or ".bmp" or ".svg" => "icons",
             _ when file.ContentType.StartsWith("video/", StringComparison.OrdinalIgnoreCase) => "videos",
-            _ when file.ContentType.StartsWith("icon/", StringComparison.OrdinalIgnoreCase) => "icons",
+            _ when file.ContentType.StartsWith("image/", StringComparison.OrdinalIgnoreCase) => "icons",
             _ => "other"
         };
 

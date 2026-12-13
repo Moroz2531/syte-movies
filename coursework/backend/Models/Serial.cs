@@ -4,6 +4,8 @@ namespace backend.Models;
 
 public class Serial(ParamObjectSerial param)
 {
+    private Serial() : this(new ParamObjectSerial(string.Empty, string.Empty, string.Empty)) { }
+
     public int Id { get; set; }
 
     public string Title { get; private set; } = param.Title;
@@ -14,10 +16,10 @@ public class Serial(ParamObjectSerial param)
 
     public List<Season> Seasons { get; private set; } = [];
 
-    public void UpdateInfo(string? title = null, string? icon = null, string? description = null)
+    public void UpdateInfo(string title, string icon, string description)
     {
-        Title = title ?? Title;
-        Icon = icon ?? Icon;
-        Description = description ?? Description;
+        Title = title;
+        Icon = icon;
+        Description = description;
     }
 }

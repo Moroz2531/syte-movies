@@ -4,6 +4,8 @@ namespace backend.Models;
 
 public class Episode(int seasonId, ParamObjectEpisode param)
 {
+    private Episode() : this(0, new ParamObjectEpisode(0, string.Empty)) { }
+
     public int Id { get; set; }
 
     public int SeasonId { get; private set; } = seasonId;

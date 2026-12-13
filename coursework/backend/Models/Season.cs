@@ -4,6 +4,8 @@ namespace backend.Models;
 
 public class Season(int serialId, ParamObjectSeason param)
 {
+    private Season() : this(0, new ParamObjectSeason(0)) { }
+
     public int Id { get; set; }
 
     public int SerialId { get; private set; } = serialId;
