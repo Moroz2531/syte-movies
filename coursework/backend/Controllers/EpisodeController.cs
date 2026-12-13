@@ -20,6 +20,7 @@ public class EpisodeController(IEpisodeService episodeService) : ControllerBase
     }
 
     [HttpPost("new")]
+    [Consumes("multipart/form-data")]
     public async Task<ActionResult<int>> Create([FromForm] CreateEpisodeRequest req, CancellationToken ct)
     {
         if (req.Description is { Length: 0 })
@@ -37,6 +38,7 @@ public class EpisodeController(IEpisodeService episodeService) : ControllerBase
     }
 
     [HttpPut("change")]
+    [Consumes("multipart/form-data")]
     public async Task<IActionResult> Update([FromForm] UpdateInfoEpisodeRequest req, CancellationToken ct)
     {
         if (req.Info.Description is { Length: 0 })

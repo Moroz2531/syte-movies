@@ -20,6 +20,7 @@ public class SeasonController(ISeasonService seasonService) : ControllerBase
     }
 
     [HttpPost("new")]
+    [Consumes("multipart/form-data")]
     public async Task<ActionResult<int>> Create([FromForm] CreateSeasonRequest req, CancellationToken ct)
     {
         if (req.Icon is { Length: 0 })
@@ -37,6 +38,7 @@ public class SeasonController(ISeasonService seasonService) : ControllerBase
     }
 
     [HttpPut("change")]
+    [Consumes("multipart/form-data")]
     public async Task<IActionResult> Update([FromForm] UpdateInfoSeasonRequest req, CancellationToken ct)
     {
         if (req.Info.Icon is { Length: 0 })

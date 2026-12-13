@@ -10,6 +10,7 @@ namespace backend.Controllers;
 public class FilesController(IFileStorageService storage) : ControllerBase
 {
     [HttpPost("upload")]
+    [Consumes("multipart/form-data")]
     [DisableRequestSizeLimit]
     [RequestFormLimits(MultipartBodyLengthLimit = long.MaxValue)]
     public async Task<IActionResult> Upload(IFormFile file, CancellationToken ct)

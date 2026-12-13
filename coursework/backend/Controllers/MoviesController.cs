@@ -28,6 +28,7 @@ public class MoviesController(IMovieService movieService) : ControllerBase
     }
 
     [HttpPost("new")]
+    [Consumes("multipart/form-data")]
     [DisableRequestSizeLimit]
     [RequestFormLimits(MultipartBodyLengthLimit = long.MaxValue)]
     public async Task<ActionResult<int>> CreateMovie([FromForm] CreateMovieRequest request, CancellationToken ct)
@@ -44,6 +45,9 @@ public class MoviesController(IMovieService movieService) : ControllerBase
     }
 
     [HttpPut("change/video")]
+    [Consumes("multipart/form-data")]
+    [DisableRequestSizeLimit]
+    [RequestFormLimits(MultipartBodyLengthLimit = long.MaxValue)]
     public async Task<IActionResult> UploadVideo([FromForm] UploadVideoRequest req, CancellationToken ct)
     {
         if (req.Video.Length == 0)

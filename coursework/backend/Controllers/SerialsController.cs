@@ -31,6 +31,7 @@ public class SerialsController(ISerialService serialService) : ControllerBase
     }
 
     [HttpPost("new")]
+    [Consumes("multipart/form-data")]
     public async Task<IActionResult> CreateSerial([FromForm] CreateSerialRequest req, CancellationToken ct)
     {
         if (req.Poster.Length == 0 || req.Description.Length == 0)
@@ -42,6 +43,7 @@ public class SerialsController(ISerialService serialService) : ControllerBase
     }
 
     [HttpPut("change")]
+    [Consumes("multipart/form-data")]
     public async Task<IActionResult> UpdateInfoSerial([FromForm] UpdateInfoSerialRequest req, CancellationToken ct)
     {
         if (req.Info.Poster.Length == 0 || req.Info.Poster.Length == 0)

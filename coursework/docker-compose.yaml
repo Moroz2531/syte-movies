@@ -23,7 +23,8 @@ services:
     ports:
       - "5092:5092"
     environment:
-      - ASPNETCORE_HTTP_PORTS=5092
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://0.0.0.0:5092
       - ConnectionStrings__DefaultConnection=Host=database;Port=5432;Database=cinema;Username=postgres;Password=postgres
       - MinioOptions__Endpoint=minio:9000
       - MinioOptions__AccessKey=${MINIO_USER}
@@ -33,7 +34,7 @@ services:
       database:
         condition: service_healthy
     healthcheck:
-      test: ["CMD", "nc", "-zw", "1", "127.0.0.1", "5092"]
+      test: ["CMD-SHELL", "wget --spider -q http://127.0.0.1:5092/api/movies || exit 1"]
       interval: 5s
       timeout: 5s
       retries: 20
