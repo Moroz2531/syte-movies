@@ -19,7 +19,10 @@ builder.Services.AddMinio(client => client
     .Build());
 
 builder.Services.AddControllers();
-builder.Services.AddOpenApi();
+builder.Services.AddOpenApi(options =>
+{
+    options.OpenApiVersion = Microsoft.OpenApi.OpenApiSpecVersion.OpenApi3_0;
+});
 
 builder.Services.AddCors(options =>
 {

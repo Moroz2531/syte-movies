@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace backend.Controllers;
 
 [ApiController]
-[Route("api/[controller]")]
+[Route("api/movies")]
 public class FilesController(IFileStorageService storage) : ControllerBase
 {
     [HttpPost("upload")]

@@ -8,7 +8,7 @@ namespace backend.Controllers;
 [Route("/api/season")]
 public class SeasonController(ISeasonService seasonService) : ControllerBase
 {
-    [HttpGet("{id}/episodes")]
+    [HttpGet("{id:int}/episodes")]
     public async Task<ActionResult<SeasonGetOneResponse>> GetById(int id, CancellationToken ct)
     {
         var result = await seasonService.GetByIdAsync(id, ct);
@@ -37,7 +37,7 @@ public class SeasonController(ISeasonService seasonService) : ControllerBase
         return Ok(result.Value);
     }
 
-    [HttpPut("change/{id}")]
+    [HttpPut("change/{id:int}")]
     [Consumes("multipart/form-data")]
     public async Task<IActionResult> Update(int id, [FromForm] UpdateInfoSeasonRequest req, CancellationToken ct)
     {
@@ -49,7 +49,7 @@ public class SeasonController(ISeasonService seasonService) : ControllerBase
         return NoContent();
     }
 
-    [HttpDelete("delete/{id}")]
+    [HttpDelete("delete/{id:int}")]
     public async Task<IActionResult> Delete(int id, CancellationToken ct)
     {
         await seasonService.DeleteSeasonAsync(id, ct);

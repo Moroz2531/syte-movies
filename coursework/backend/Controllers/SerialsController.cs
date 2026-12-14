@@ -19,7 +19,7 @@ public class SerialsController(ISerialService serialService) : ControllerBase
         return Ok(result);
     }
 
-    [HttpGet("{id}/seasons")]
+    [HttpGet("{id:int}/seasons")]
     public async Task<ActionResult<Result<SerialGetOneResponse>>> GetById(int id, CancellationToken ct)
     {
         var result = await serialService.GetByIdAsync(id, ct);
@@ -42,7 +42,7 @@ public class SerialsController(ISerialService serialService) : ControllerBase
         return Ok();
     }
 
-    [HttpPut("change/{id}")]
+    [HttpPut("change/{id:int}")]
     [Consumes("multipart/form-data")]
     public async Task<IActionResult> UpdateInfoSerial(int id, [FromForm] UpdateInfoSerialRequest req, CancellationToken ct)
     {
@@ -54,7 +54,7 @@ public class SerialsController(ISerialService serialService) : ControllerBase
         return Ok();
     }
 
-    [HttpDelete("delete/{id}")]
+    [HttpDelete("delete/{id:int}")]
     public async Task<IActionResult> DeleteSerial(int id, CancellationToken ct)
     {
         await serialService.DeleteSerial(id, ct);

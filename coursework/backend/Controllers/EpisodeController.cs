@@ -8,7 +8,7 @@ namespace backend.Controllers;
 [Route("/api/episode")]
 public class EpisodeController(IEpisodeService episodeService) : ControllerBase
 {
-    [HttpGet("{id}")]
+    [HttpGet("{id:int}")]
     public async Task<ActionResult<EpisodeGetOneResponse>> GetById(int id, CancellationToken ct)
     {
         var result = await episodeService.GetByIdAsync(id, ct);
@@ -37,7 +37,7 @@ public class EpisodeController(IEpisodeService episodeService) : ControllerBase
         return Ok(result.Value);
     }
 
-    [HttpPut("change/{id}")]
+    [HttpPut("change/{id:int}")]
     [Consumes("multipart/form-data")]
     public async Task<IActionResult> Update(int id, UpdateInfoEpisodeRequest req, CancellationToken ct)
     {
@@ -49,7 +49,7 @@ public class EpisodeController(IEpisodeService episodeService) : ControllerBase
         return NoContent();
     }
 
-    [HttpDelete("delete/{id}")]
+    [HttpDelete("delete/{id:int}")]
     public async Task<IActionResult> Delete(int id, CancellationToken ct)
     {
         await episodeService.DeleteEpisodeAsync(id, ct);

@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace backend.Controllers;
 
 [ApiController]
-[Route("/api/[controller]")]
+[Route("/api/movies")]
 public class MoviesController(IMovieService movieService) : ControllerBase
 {
     [HttpGet()]
@@ -16,7 +16,7 @@ public class MoviesController(IMovieService movieService) : ControllerBase
         return Ok(result);
     }
 
-    [HttpGet("{id}")]
+    [HttpGet("{id:int}")]
     public async Task<ActionResult<MovieGetResponse>> GetById(int id, CancellationToken ct)
     {
         var result = await movieService.GetById(id, ct);
@@ -44,7 +44,7 @@ public class MoviesController(IMovieService movieService) : ControllerBase
         return Ok(result.Value);
     }
 
-    [HttpPut("{id}/change")]
+    [HttpPut("{id:int}/change")]
     [Consumes("multipart/form-data")]
     [DisableRequestSizeLimit]
     [RequestFormLimits(MultipartBodyLengthLimit = long.MaxValue)]
@@ -61,7 +61,7 @@ public class MoviesController(IMovieService movieService) : ControllerBase
         return Ok();
     }
 
-    [HttpDelete("delete/{id}")]
+    [HttpDelete("delete/{id:int}")]
     public async Task<IActionResult> DeleteMovie(int id, CancellationToken ct)
     {
         await movieService.DeleteMovie(id, ct);
