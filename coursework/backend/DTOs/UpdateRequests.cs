@@ -1,9 +1,9 @@
 namespace backend.DTOs;
 
-public record UploadVideoRequest(int Id, IFormFile Video);
+public record UploadVideoRequest(IFormFile Video);
 
-public record UpdateInfoSerialRequest(int Id, CreateSerialRequest Info);
+public record UpdateInfoSerialRequest(string? Title, IFormFile? Poster, IFormFile? Description);
 
-public record UpdateInfoSeasonRequest(int SeasonId, CreateSeasonRequest Info);
+public record UpdateInfoSeasonRequest(int? SeasonNumber, string? Title, IFormFile? Poster, IFormFile? Description);
 
-public record UpdateInfoEpisodeRequest(int EpisodeId, CreateEpisodeRequest Info);
+public record UpdateInfoEpisodeRequest(int? EpisodeNumber, string? Title, IFormFile? Description, IFormFile? Video);

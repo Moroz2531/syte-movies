@@ -8,8 +8,8 @@ namespace backend.Controllers;
 [Route("/api/season")]
 public class SeasonController(ISeasonService seasonService) : ControllerBase
 {
-    [HttpGet()]
-    public async Task<ActionResult<SeasonGetOneResponse>> GetById([FromBody] int id, CancellationToken ct)
+    [HttpGet("{id}/episodes")]
+    public async Task<ActionResult<SeasonGetOneResponse>> GetById(int id, CancellationToken ct)
     {
         var result = await seasonService.GetByIdAsync(id, ct);
 
@@ -37,17 +37,11 @@ public class SeasonController(ISeasonService seasonService) : ControllerBase
         return Ok(result.Value);
     }
 
-    [HttpPut("change")]
+    [HttpPut("change/{id}")]
     [Consumes("multipart/form-data")]
-    public async Task<IActionResult> Update([FromForm] UpdateInfoSeasonRequest req, CancellationToken ct)
+    public async Task<IActionResult> Update(int id, [FromForm] UpdateInfoSeasonRequest req, CancellationToken ct)
     {
-        if (req.Info.Icon is { Length: 0 })
-            return BadRequest("the icon file has a size of zero");
-
-        if (req.Info.Description is { Length: 0 })
-            return BadRequest("the description file has a size of zero");
-
-        var result = await seasonService.UpdateSeasonAsync(req, ct);
+        var result = await seasonService.UpdateSeasonAsync(id, req, ct);
 
         if (!result.IsSuccess)
             return NotFound(result.Error);
@@ -55,8 +49,8 @@ public class SeasonController(ISeasonService seasonService) : ControllerBase
         return NoContent();
     }
 
-    [HttpDelete("delete")]
-    public async Task<IActionResult> Delete([FromBody] int id, CancellationToken ct)
+    [HttpDelete("delete/{id}")]
+    public async Task<IActionResult> Delete(int id, CancellationToken ct)
     {
         await seasonService.DeleteSeasonAsync(id, ct);
 

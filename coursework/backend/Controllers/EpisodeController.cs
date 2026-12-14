@@ -8,8 +8,8 @@ namespace backend.Controllers;
 [Route("/api/episode")]
 public class EpisodeController(IEpisodeService episodeService) : ControllerBase
 {
-    [HttpGet()]
-    public async Task<ActionResult<EpisodeGetOneResponse>> GetById([FromBody] int id, CancellationToken ct)
+    [HttpGet("{id}")]
+    public async Task<ActionResult<EpisodeGetOneResponse>> GetById(int id, CancellationToken ct)
     {
         var result = await episodeService.GetByIdAsync(id, ct);
 
@@ -37,17 +37,11 @@ public class EpisodeController(IEpisodeService episodeService) : ControllerBase
         return Ok(result.Value);
     }
 
-    [HttpPut("change")]
+    [HttpPut("change/{id}")]
     [Consumes("multipart/form-data")]
-    public async Task<IActionResult> Update([FromForm] UpdateInfoEpisodeRequest req, CancellationToken ct)
+    public async Task<IActionResult> Update(int id, UpdateInfoEpisodeRequest req, CancellationToken ct)
     {
-        if (req.Info.Description is { Length: 0 })
-            return BadRequest("the description file has a size of zero");
-
-        if (req.Info.Video is { Length: 0 })
-            return BadRequest("the video file has a size of zero");
-
-        var result = await episodeService.UpdateEpisodeAsync(req, ct);
+        var result = await episodeService.UpdateEpisodeAsync(id, req, ct);
 
         if (!result.IsSuccess)
             return NotFound(result.Error);
@@ -55,8 +49,8 @@ public class EpisodeController(IEpisodeService episodeService) : ControllerBase
         return NoContent();
     }
 
-    [HttpDelete("delete")]
-    public async Task<IActionResult> Delete([FromBody] int id, CancellationToken ct)
+    [HttpDelete("delete/{id}")]
+    public async Task<IActionResult> Delete(int id, CancellationToken ct)
     {
         await episodeService.DeleteEpisodeAsync(id, ct);
 

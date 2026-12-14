@@ -16,10 +16,10 @@ public class Serial(ParamObjectSerial param)
 
     public List<Season> Seasons { get; private set; } = [];
 
-    public void UpdateInfo(string title, string icon, string description)
+    public void UpdateInfo(string? title = null, string? icon = null, string? description = null)
     {
-        Title = title;
-        Icon = icon;
-        Description = description;
+        Title = title ?? Title;
+        Icon = icon ?? Icon;
+        Description = description ?? Description;
     }
 }

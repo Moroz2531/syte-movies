@@ -56,42 +56,32 @@ public class SeasonService(
         return Result<int>.Success(season.Id);
     }
 
-    public async Task<Result<bool>> UpdateSeasonAsync(UpdateInfoSeasonRequest req, CancellationToken ct)
+    public async Task<Result<bool>> UpdateSeasonAsync(int id, UpdateInfoSeasonRequest req, CancellationToken ct)
     {
-        var season = await seasonRepository.GetSeasonAsync(req.SeasonId, ct);
+        var season = await seasonRepository.GetSeasonAsync(id, ct);
 
         if (season is null)
             return Result<bool>.Failure("season not found");
-
-        string? iconObjectName = null;
-        string? descriptionObjectName = null;
-
-        if (req.Info.Icon is { Length: > 0 })
+        
+        if (req.Poster is not null)
         {
-            var iconParams = new UploadFileParameters(req.Info.Icon);
-            await storage.UploadFileAsync(iconParams, ct);
-            iconObjectName = iconParams.ObjectName;
+            var posterParams = new UploadFileParameters(req.Poster);
+            await storage.UploadFileAsync(posterParams, ct);
+            await outboxRepository.AddMessagesAsync(OutboxMessage.DeleteFiles([season.Icon]), ct);
+            season.UpdateInfo(null, null, posterParams.ObjectName);
         }
 
-        if (req.Info.Description is { Length: > 0 })
+        if (req.Description is not null)
         {
-            var descriptionParams = new UploadFileParameters(req.Info.Description);
+            var descriptionParams = new UploadFileParameters(req.Description);
             await storage.UploadFileAsync(descriptionParams, ct);
-            descriptionObjectName = descriptionParams.ObjectName;
+            await outboxRepository.AddMessagesAsync(OutboxMessage.DeleteFiles([season.Description]), ct);
+            season.UpdateInfo(null, null, null, descriptionParams.ObjectName);
         }
 
-        var replacedObjectNames = new List<string?>();
-
-        if (iconObjectName is not null)
-            replacedObjectNames.Add(season.Icon);
-
-        if (descriptionObjectName is not null)
-            replacedObjectNames.Add(season.Description);
-
-        season.UpdateInfo(req.Info.SeasonNumber, req.Info.Title, iconObjectName, descriptionObjectName);
+        season.UpdateInfo(req.SeasonNumber, req.Title);
 
         await seasonRepository.UpdateAsync(season, ct);
-        await outboxRepository.AddMessagesAsync(OutboxMessage.DeleteFiles(replacedObjectNames), ct);
         await unitOfWork.SaveChangesAsync(ct);
 
         return Result<bool>.Success(true);

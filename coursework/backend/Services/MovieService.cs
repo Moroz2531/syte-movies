@@ -58,9 +58,9 @@ public class MovieService(
         return Result<int>.Success(movie.Id);
     }
 
-    public async Task<bool> UploadVideo(UploadVideoRequest req, CancellationToken ct)
+    public async Task<bool> UploadVideo(int id, UploadVideoRequest req, CancellationToken ct)
     {
-        var movie = await movieRepository.GetMovieAsync(req.Id, ct);
+        var movie = await movieRepository.GetMovieAsync(id, ct);
 
         if (movie is null)
             return false;

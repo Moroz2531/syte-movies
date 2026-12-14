@@ -11,7 +11,7 @@ public interface ISerialService
 
     Task CreateSerial(CreateSerialRequest req, CancellationToken ct);
 
-    Task<Result<bool>> UpdateSerial(UpdateInfoSerialRequest req, CancellationToken ct);
+    Task<Result<bool>> UpdateSerial(int id, UpdateInfoSerialRequest req, CancellationToken ct);
 
     Task DeleteSerial(int id, CancellationToken ct);
 }

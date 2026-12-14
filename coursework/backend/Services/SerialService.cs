@@ -46,25 +46,32 @@ public class SerialService(
         await unitOfWork.SaveChangesAsync(ct);
     }
 
-    public async Task<Result<bool>> UpdateSerial(UpdateInfoSerialRequest req, CancellationToken ct)
+    public async Task<Result<bool>> UpdateSerial(int id, UpdateInfoSerialRequest req, CancellationToken ct)
     {
-        var serial = await serialRepository.GetSerialAsync(req.Id, ct);
+        var serial = await serialRepository.GetSerialAsync(id, ct);
 
         if (serial is null)
             return Result<bool>.Failure("serial not found");
 
-        var posterParams = new UploadFileParameters(req.Info.Poster);
-        var descriptionParams = new UploadFileParameters(req.Info.Description);
+        serial.UpdateInfo(req.Title);
 
-        await storage.UploadFileAsync(posterParams, ct);
-        await storage.UploadFileAsync(descriptionParams, ct);
+        if (req.Poster != null && req.Poster.Length != 0)
+        {
+            var posterParams = new UploadFileParameters(req.Poster);
+            await storage.UploadFileAsync(posterParams, ct);
+            await outboxRepository.AddMessagesAsync(OutboxMessage.DeleteFiles([serial.Icon]), ct);
+            serial.UpdateInfo(null, posterParams.ObjectName);
+        }
 
-        var replacedObjectNames = new List<string?> { serial.Icon, serial.Description };
-
-        serial.UpdateInfo(req.Info.Title, posterParams.ObjectName, descriptionParams.ObjectName);
+        if (req.Description != null && req.Description.Length != 0)
+        {
+            var descriptionParams = new UploadFileParameters(req.Description);  
+            await storage.UploadFileAsync(descriptionParams, ct);
+            await outboxRepository.AddMessagesAsync(OutboxMessage.DeleteFiles([serial.Description]), ct);
+            serial.UpdateInfo(null, null, descriptionParams.ObjectName);
+        }
 
         await serialRepository.UpdateAsync(serial, ct);
-        await outboxRepository.AddMessagesAsync(OutboxMessage.DeleteFiles(replacedObjectNames), ct);
         await unitOfWork.SaveChangesAsync(ct);
 
         return Result<bool>.Success(true);

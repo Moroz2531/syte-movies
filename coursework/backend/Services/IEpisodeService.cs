@@ -8,7 +8,7 @@ public interface IEpisodeService
 
     Task<Result<int>> CreateEpisodeAsync(CreateEpisodeRequest req, CancellationToken ct);
 
-    Task<Result<bool>> UpdateEpisodeAsync(UpdateInfoEpisodeRequest req, CancellationToken ct);
+    Task<Result<bool>> UpdateEpisodeAsync(int id, UpdateInfoEpisodeRequest req, CancellationToken ct);
 
     Task DeleteEpisodeAsync(int id, CancellationToken ct);
 }

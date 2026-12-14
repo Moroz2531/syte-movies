@@ -20,15 +20,11 @@ public class Episode(int seasonId, ParamObjectEpisode param)
 
     public Season Season { get; private set; } = null!;
 
-    public void UpdateInfo(int episodeNumber, string title, string? description, string? video)
+    public void UpdateInfo(int? episodeNumber, string? title = null, string? description = null, string? video = null)
     {
-        EpisodeNumber = episodeNumber;
-        Title = title;
-
-        if (description is not null)
-            Description = description;
-
-        if (video is not null)
-            Video = video;
+        EpisodeNumber = episodeNumber ?? EpisodeNumber;
+        Title = title ?? Title;
+        Description = description ?? Description;
+        Video = video ?? Video;
     }
 }

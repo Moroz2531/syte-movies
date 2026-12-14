@@ -16,8 +16,8 @@ public class MoviesController(IMovieService movieService) : ControllerBase
         return Ok(result);
     }
 
-    [HttpGet("show")]
-    public async Task<ActionResult<MovieGetResponse>> GetById([FromBody] int id, CancellationToken ct)
+    [HttpGet("{id}")]
+    public async Task<ActionResult<MovieGetResponse>> GetById(int id, CancellationToken ct)
     {
         var result = await movieService.GetById(id, ct);
 
@@ -44,16 +44,16 @@ public class MoviesController(IMovieService movieService) : ControllerBase
         return Ok(result.Value);
     }
 
-    [HttpPut("change/video")]
+    [HttpPut("{id}/change")]
     [Consumes("multipart/form-data")]
     [DisableRequestSizeLimit]
     [RequestFormLimits(MultipartBodyLengthLimit = long.MaxValue)]
-    public async Task<IActionResult> UploadVideo([FromForm] UploadVideoRequest req, CancellationToken ct)
+    public async Task<IActionResult> UploadVideo(int id, [FromForm] UploadVideoRequest req, CancellationToken ct)
     {
         if (req.Video.Length == 0)
             return BadRequest("the video file has a size of zero");
 
-        var result = await movieService.UploadVideo(req, ct);
+        var result = await movieService.UploadVideo(id, req, ct);
 
         if (result == false)
             return NotFound();
@@ -61,8 +61,8 @@ public class MoviesController(IMovieService movieService) : ControllerBase
         return Ok();
     }
 
-    [HttpDelete("delete")]
-    public async Task<IActionResult> DeleteMovie([FromBody] int id, CancellationToken ct)
+    [HttpDelete("delete/{id}")]
+    public async Task<IActionResult> DeleteMovie(int id, CancellationToken ct)
     {
         await movieService.DeleteMovie(id, ct);
 

@@ -19,8 +19,8 @@ public class SerialsController(ISerialService serialService) : ControllerBase
         return Ok(result);
     }
 
-    [HttpGet("seasons")]
-    public async Task<ActionResult<Result<SerialGetOneResponse>>> GetById([FromBody] int id, CancellationToken ct)
+    [HttpGet("{id}/seasons")]
+    public async Task<ActionResult<Result<SerialGetOneResponse>>> GetById(int id, CancellationToken ct)
     {
         var result = await serialService.GetByIdAsync(id, ct);
 
@@ -42,14 +42,11 @@ public class SerialsController(ISerialService serialService) : ControllerBase
         return Ok();
     }
 
-    [HttpPut("change")]
+    [HttpPut("change/{id}")]
     [Consumes("multipart/form-data")]
-    public async Task<IActionResult> UpdateInfoSerial([FromForm] UpdateInfoSerialRequest req, CancellationToken ct)
+    public async Task<IActionResult> UpdateInfoSerial(int id, [FromForm] UpdateInfoSerialRequest req, CancellationToken ct)
     {
-        if (req.Info.Poster.Length == 0 || req.Info.Poster.Length == 0)
-            return BadRequest("the poster or description has zero length");
-
-        var result = await serialService.UpdateSerial(req, ct);
+        var result = await serialService.UpdateSerial(id, req, ct);
 
         if (!result.IsSuccess)
             return NotFound(result.Error);
@@ -57,8 +54,8 @@ public class SerialsController(ISerialService serialService) : ControllerBase
         return Ok();
     }
 
-    [HttpDelete("delete")]
-    public async Task<IActionResult> DeleteSerial([FromBody] int id, CancellationToken ct)
+    [HttpDelete("delete/{id}")]
+    public async Task<IActionResult> DeleteSerial(int id, CancellationToken ct)
     {
         await serialService.DeleteSerial(id, ct);
 

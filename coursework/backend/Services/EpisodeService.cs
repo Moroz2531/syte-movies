@@ -51,42 +51,32 @@ public class EpisodeService(
         return Result<int>.Success(episode.Id);
     }
 
-    public async Task<Result<bool>> UpdateEpisodeAsync(UpdateInfoEpisodeRequest req, CancellationToken ct)
+    public async Task<Result<bool>> UpdateEpisodeAsync(int id, UpdateInfoEpisodeRequest req, CancellationToken ct)
     {
-        var episode = await episodeRepository.GetEpisodeAsync(req.EpisodeId, ct);
+        var episode = await episodeRepository.GetEpisodeAsync(id, ct);
 
         if (episode is null)
             return Result<bool>.Failure("episode not found");
 
-        string? descriptionObjectName = null;
-        string? videoObjectName = null;
-
-        if (req.Info.Description is { Length: > 0 })
+        if (req.Description is not null)
         {
-            var descriptionParams = new UploadFileParameters(req.Info.Description);
+            var descriptionParams = new UploadFileParameters(req.Description);
             await storage.UploadFileAsync(descriptionParams, ct);
-            descriptionObjectName = descriptionParams.ObjectName;
+            await outboxRepository.AddMessagesAsync(OutboxMessage.DeleteFiles([episode.Description]), ct);
+            episode.UpdateInfo(null, null, descriptionParams.ObjectName);
         }
 
-        if (req.Info.Video is { Length: > 0 })
+        if (req.Video is not null)
         {
-            var videoParams = new UploadFileParameters(req.Info.Video);
+            var videoParams = new UploadFileParameters(req.Video);
             await storage.UploadFileAsync(videoParams, ct);
-            videoObjectName = videoParams.ObjectName;
+            await outboxRepository.AddMessagesAsync(OutboxMessage.DeleteFiles([episode.Video]), ct);
+            episode.UpdateInfo(null, null, null, videoParams.ObjectName);
         }
 
-        var replacedObjectNames = new List<string?>();
-
-        if (descriptionObjectName is not null)
-            replacedObjectNames.Add(episode.Description);
-
-        if (videoObjectName is not null)
-            replacedObjectNames.Add(episode.Video);
-
-        episode.UpdateInfo(req.Info.EpisodeNumber, req.Info.Title, descriptionObjectName, videoObjectName);
+        episode.UpdateInfo(req.EpisodeNumber, req.Title);
 
         await episodeRepository.UpdateAsync(episode, ct);
-        await outboxRepository.AddMessagesAsync(OutboxMessage.DeleteFiles(replacedObjectNames), ct);
         await unitOfWork.SaveChangesAsync(ct);
 
         return Result<bool>.Success(true);
