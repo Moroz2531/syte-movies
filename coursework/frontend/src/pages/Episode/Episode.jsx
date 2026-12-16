@@ -1,7 +1,12 @@
 import { useEffect, useState } from 'react'
 import { getEpisodeById } from '@/shared/api/media-api'
 
-const EpisodePage = ({ id, onBack }) => {
+const EpisodePage = (props) => {
+  const { 
+    id, 
+    onBack 
+  } = props
+
   const [item, setItem] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(false)

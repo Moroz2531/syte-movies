@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { getMovieById } from '@/shared/api/media-api'
 
-function MoviePage(props) {
+const MoviePage = (props) => {
   const { 
     id, 
     onBack 

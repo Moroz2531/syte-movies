@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { getSeasonById } from '@/shared/api/media-api'
 
-function SeasonPage(props) {
+const SeasonPage = (props) => {
   const { 
     id, 
     onBack, 
