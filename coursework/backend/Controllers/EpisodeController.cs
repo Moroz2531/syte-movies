@@ -21,6 +21,7 @@ public class EpisodeController(IEpisodeService episodeService) : ControllerBase
 
     [HttpPost("new")]
     [Consumes("multipart/form-data")]
+    [DisableRequestSizeLimit]
     public async Task<ActionResult<int>> Create([FromForm] CreateEpisodeRequest req, CancellationToken ct)
     {
         if (req.Description is { Length: 0 })
@@ -39,7 +40,8 @@ public class EpisodeController(IEpisodeService episodeService) : ControllerBase
 
     [HttpPut("change/{id:int}")]
     [Consumes("multipart/form-data")]
-    public async Task<IActionResult> Update(int id, UpdateInfoEpisodeRequest req, CancellationToken ct)
+    [DisableRequestSizeLimit]
+    public async Task<IActionResult> Update(int id, [FromForm] UpdateInfoEpisodeRequest req, CancellationToken ct)
     {
         var result = await episodeService.UpdateEpisodeAsync(id, req, ct);
 
