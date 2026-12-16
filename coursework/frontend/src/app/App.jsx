@@ -6,6 +6,11 @@ import SeasonPage from '@/pages/Season'
 import EpisodePage from '@/pages/Episode'
 
 const GetPages = (page) => {
+  const openMedia = (item) => {
+    if (item.type === 'movie') setPage({ name: 'movie', id: item.id })
+    else setPage({ name: 'serial', id: item.id })
+  }
+
   switch (page) {
     case 'main': return <MainPage onOpen={openMedia} />
     case 'movie': return <MoviePage id={page.id} onBack={() => setPage('main')} />
@@ -33,11 +38,6 @@ const GetPages = (page) => {
 
 const App = () => {
   const [page, setPage] = useState({ name: 'main' })
-
-  const openMedia = (item) => {
-    if (item.type === 'movie') setPage({ name: 'movie', id: item.id })
-    else setPage({ name: 'serial', id: item.id })
-  }
 
   return (
     <div className="min-h-screen bg-neutral-950 text-white">
