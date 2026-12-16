@@ -13,8 +13,6 @@ const SeasonPage = (props) => {
   const [error, setError] = useState(false)
 
   useEffect(() => {
-    setLoading(true)
-    setError(false)
     getSeasonById(id)
       .then((data) => { setItem(data) })
       .catch(() => { setError(true) })
@@ -29,25 +27,25 @@ const SeasonPage = (props) => {
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-6">
-      <button 
-      type="button" 
-      onClick={onBack} 
-      className="text-neutral-300 mb-4">
+      <button
+        type="button"
+        onClick={onBack}
+        className="text-neutral-300 mb-4 hover:text-white">
         Назад
       </button>
 
-      <div className="grid gap-6">
-        <div className="bg-neutral-800 rounded overflow-hidden">
-          {item.poster ? <img src={item.poster} alt={item.title} className="w-full h-full" /> : null}
+      <div className="grid gap-6 md:grid-cols-[240px_1fr]">
+        <div className="bg-neutral-800 rounded overflow-hidden aspect-2/3">
+          {item.poster ? <img src={item.poster} alt={item.title} className="w-full h-full object-cover" /> : null}
         </div>
         <div>
-          <h1>{item.title || `Сезон ${item.id}`}</h1>
+          <h1 className="text-2xl font-semibold mb-3">{item.title || `Сезон ${item.id}`}</h1>
           <p className="text-neutral-300">{item.description || 'Описание отсутствует'}</p>
         </div>
       </div>
 
       <div className="mt-6">
-        <h2>Эпизоды</h2>
+        <h2 className="text-lg font-semibold mb-2">Эпизоды</h2>
         {item.episodes && item.episodes.length > 0 ? (
           <ul className="space-y-2">
             {item.episodes.map((ep) => (
@@ -63,7 +61,7 @@ const SeasonPage = (props) => {
             ))}
           </ul>
         ) : (
-          <p className="text-neutral-400">Эпизодов не.</p>
+          <p className="text-neutral-400">Эпизодов нет</p>
         )}
       </div>
     </div>

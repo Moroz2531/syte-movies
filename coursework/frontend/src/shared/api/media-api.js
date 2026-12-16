@@ -28,71 +28,59 @@ export const getSeries = async () => {
   return (data || []).map(mapSerial)
 }
 
+const getDescription = async (item) => {
+  try {
+    return item.description ? await apiGetText(`/api/movies/download/${encodeURIComponent(item.description)}`) : ''
+  } catch {
+    return ''
+  }
+}
+
 export const getMovieById = async (id) => {
   const item = await apiGet(`/api/movies/${id}`)
-  let description = ''
-  try {
-    description = item.description ? await apiGetText(`/api/movies/download/${encodeURIComponent(item.description)}`) : ''
-  } catch (e) {
-    description = ''
-  }
+  
   return {
     id: item.id,
     title: item.title,
     type: 'movie',
     poster: fileUrl(item.poster),
-    description,
+    description: await getDescription(item),
     video: fileUrl(item.video),
   }
 }
 
 export const getSerialById = async (id) => {
   const item = await apiGet(`/api/serials/${id}/seasons`)
-  let description = ''
-  try {
-    description = item.description ? await apiGetText(`/api/movies/download/${encodeURIComponent(item.description)}`) : ''
-  } catch (e) {
-    description = ''
-  }
+
   return {
     id: item.id,
     title: item.title,
     type: 'series',
     poster: fileUrl(item.poster),
-    description,
+    description: await getDescription(item),
     seasons: item.seasons || [],
   }
 }
 
 export const getSeasonById = async (id) => {
   const item = await apiGet(`/api/season/${id}/episodes`)
-  let description = ''
-  try {
-    description = item.description ? await apiGetText(`/api/movies/download/${encodeURIComponent(item.description)}`) : ''
-  } catch (e) {
-    description = ''
-  }
+
   return {
     id: item.id,
     title: item.title,
     poster: fileUrl(item.poster),
-    description,
+    description: await getDescription(item),
     episodes: item.episodes || [],
   }
 }
 
 export const getEpisodeById = async (id) => {
   const item = await apiGet(`/api/episode/${id}`)
-  let description = ''
-  try {
-    description = item.description ? await apiGetText(`/api/movies/download/${encodeURIComponent(item.description)}`) : ''
-  } catch (e) {
-    description = ''
-  }
+
   return {
     id: item.id,
     title: item.title,
-    description,
+    description: await getDescription(item),
     video: fileUrl(item.video),
   }
 }

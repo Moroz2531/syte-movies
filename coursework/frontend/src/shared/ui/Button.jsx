@@ -8,7 +8,7 @@ const Button = (props) => {
   } = props;
 
   const mergeClassName = [
-    'items-center justify-center disabled:opacity-50 rounded-lg hover:bg-neutral-700',
+    'inline-flex items-center justify-center disabled:opacity-50 rounded-lg hover:bg-neutral-700',
     'px-4 py-2 text-base',
     className
   ].filter(Boolean).join(' ')

@@ -20,11 +20,11 @@ const MediaCard = (props) => {
       tabIndex={onClick ? 0 : undefined}
       onKeyDown={handleKeyDown}
     >
-      <div className="bg-neutral-800">
+      <div className="bg-neutral-800 aspect-2/3">
         {media.poster ? (
-          <img src={media.poster} alt={media.title} className="w-full object-cover" />
+          <img src={media.poster} alt={media.title} className="w-full h-full object-cover" />
         ) : (
-          <div className="py-12 text-center text-sm text-neutral-400">Нет постера</div>
+          <div className="h-full flex items-center justify-center text-sm text-neutral-400">Нет постера</div>
         )}
       </div>
       <div className="p-3">

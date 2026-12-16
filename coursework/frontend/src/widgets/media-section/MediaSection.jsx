@@ -1,5 +1,4 @@
 import { MediaCard } from '@/entities/media'
-import { ToggleFavorite } from '@/features/toggle-favorite'
 import { SectionTitle, Spinner, EmptyState } from '@/shared/ui'
 
 const  MediaSection = (props) => {
@@ -55,7 +54,6 @@ const  MediaSection = (props) => {
               key={`${item.type}-${item.id}`}
               media={item}
               onClick={() => onOpen && onOpen(item)}
-              actions={<ToggleFavorite mediaId={`${item.type}-${item.id}`} />}
             />
           ))}
         </div>
