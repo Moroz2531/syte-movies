@@ -1,35 +1,32 @@
 import { useEffect, useState } from 'react'
 import { getSeasonById } from '@/shared/api/media-api'
+import { goBack, navigate } from '@/app/Router'
 
 const SeasonPage = (props) => {
-  const { 
-    id, 
-    onBack, 
-    onOpenEpisode 
-  } = props
+  const { params } = props
 
   const [item, setItem] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(false)
 
   useEffect(() => {
-    getSeasonById(id)
+    getSeasonById(params.id)
       .then((data) => { setItem(data) })
       .catch(() => { setError(true) })
       .finally(() => { setLoading(false) })
-  }, [id])
+  }, [params.id])
 
-  if (loading) 
+  if (loading)
     return <div className="p-4 text-neutral-400">Загрузка...</div>
 
-  if (error || !item) 
+  if (error || !item)
     return <div className="p-4 text-neutral-400">Не удалось загрузить сезон</div>
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-6">
       <button
         type="button"
-        onClick={onBack}
+        onClick={() => goBack('/')}
         className="text-neutral-300 mb-4 hover:text-white">
         Назад
       </button>
@@ -52,7 +49,7 @@ const SeasonPage = (props) => {
               <li key={ep.id}>
                 <button
                   type="button"
-                  onClick={() => onOpenEpisode(ep.id)}
+                  onClick={() => navigate(`/episode/${ep.id}`)}
                   className="text-left w-full px-3 py-2 bg-neutral-900 rounded hover:bg-neutral-800"
                 >
                   {ep.title || `Эпизод ${ep.id}`}

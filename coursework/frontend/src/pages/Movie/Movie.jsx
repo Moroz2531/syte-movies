@@ -1,34 +1,32 @@
 import { useEffect, useState } from 'react'
 import { getMovieById } from '@/shared/api/media-api'
+import { goBack } from '@/app/Router'
 
 const MoviePage = (props) => {
-  const { 
-    id, 
-    onBack 
-  } = props
+  const { params } = props
 
   const [item, setItem] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(false)
 
   useEffect(() => {
-    getMovieById(id)
+    getMovieById(params.id)
       .then((data) => { setItem(data) })
       .catch(() => { setError(true) })
       .finally(() => { setLoading(false) })
-  }, [id])
+  }, [params.id])
 
-  if (loading) 
+  if (loading)
     return <div className="p-4 text-neutral-400">Загрузка...</div>
 
-  if (error || !item) 
+  if (error || !item)
     return <div className="p-4 text-neutral-400">Не удалось загрузить фильм.</div>
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-6">
       <button
         type="button"
-        onClick={onBack}
+        onClick={() => goBack('/')}
         className="text-neutral-300 mb-4 hover:text-white">
         Назад
       </button>

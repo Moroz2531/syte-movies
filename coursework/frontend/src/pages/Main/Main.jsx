@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Header } from '@/widgets/header'
 import { MediaSection } from '@/widgets/media-section'
 import { useMedia } from '@/shared/hooks'
+import { navigate } from '@/app/Router'
 
 const filterItems = (items, query) => {
   const q = query.trim().toLowerCase()
@@ -10,13 +11,22 @@ const filterItems = (items, query) => {
   return items.filter((item) => item.title.toLowerCase().includes(q))
 }
 
-const MainPage = ({ onOpen }) => {
+const MainPage = () => {
   const [search, setSearch] = useState('')
   const movies = useMedia('movie')
   const series = useMedia('series')
 
   const filteredMovies = filterItems(movies.items, search)
   const filteredSeries = filterItems(series.items, search)
+
+  const handleOpen = (item) => {
+    if (item.type === 'movie') {
+      navigate(`/movie/${item.id}`)
+      return
+    }
+
+    navigate(`/serial/${item.id}`)
+  }
 
   return (
     <div className="min-h-screen bg-neutral-950 text-white">
@@ -28,7 +38,7 @@ const MainPage = ({ onOpen }) => {
           items={filteredSeries}
           isLoading={series.isLoading}
           isError={series.isError}
-          onOpen={onOpen}
+          onOpen={handleOpen}
         />
         <MediaSection
           id="movies"
@@ -36,7 +46,7 @@ const MainPage = ({ onOpen }) => {
           items={filteredMovies}
           isLoading={movies.isLoading}
           isError={movies.isError}
-          onOpen={onOpen}
+          onOpen={handleOpen}
         />
       </main>
     </div>
