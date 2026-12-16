@@ -15,7 +15,7 @@ public class SerialService(
     {
         var serials = await serialRepository.GetAllAsync(ct);
 
-        return [.. serials.Select(serial => new SerialGetAllResponse(serial.Id, serial.Title))];
+        return [.. serials.Select(serial => new SerialGetAllResponse(serial.Id, serial.Title, serial.Icon))];
     }
 
     public async Task<Result<SerialGetOneResponse>> GetByIdAsync(int id, CancellationToken ct)
@@ -26,6 +26,9 @@ public class SerialService(
             return Result<SerialGetOneResponse>.Failure("serial not found");
 
         var result = new SerialGetOneResponse(
+            serial.Id,
+            serial.Title,
+            serial.Icon,
             serial.Description,
             [.. serial.Seasons.Select(season => new SeasonGetAllResponse(season.Id, season.Title ?? string.Empty))]);
 

@@ -11,20 +11,25 @@ public class MovieService(
     IUnitOfWork unitOfWork,
     IFileStorageService fileStorageService) : IMovieService
 {
-    public async Task<List<MovieGetResponse>> GetAll(CancellationToken ct = default)
+    public async Task<List<MovieGetAllResponse>> GetAll(CancellationToken ct = default)
     {
         var movies = await movieRepository.GetAllAsync(ct);
-        return [.. movies.Select(movie => new MovieGetResponse(movie.Id, movie.Title))];
+        return [.. movies.Select(movie => new MovieGetAllResponse(movie.Id, movie.Title, movie.IconObjectName))];
     }
 
-    public async Task<Result<MovieGetResponse>> GetById(int id, CancellationToken ct = default)
+    public async Task<Result<MovieGetOneResponse>> GetById(int id, CancellationToken ct = default)
     {
         var movie = await movieRepository.GetMovieAsync(id, ct);
 
         if (movie is null)
-            return Result<MovieGetResponse>.Failure("movie not found");
+            return Result<MovieGetOneResponse>.Failure("movie not found");
 
-        return Result<MovieGetResponse>.Success(new MovieGetResponse(movie.Id, movie.Title));
+        return Result<MovieGetOneResponse>.Success(new MovieGetOneResponse(
+            movie.Id,
+            movie.Title,
+            movie.IconObjectName,
+            movie.DescriptionObjectName,
+            movie.VideoObjectName ?? string.Empty));
     }
 
     public async Task<Result<int>> CreateMovie(CreateMovieRequest req, CancellationToken ct)

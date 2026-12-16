@@ -19,6 +19,9 @@ public class SeasonService(
             return Result<SeasonGetOneResponse>.Failure("season not found");
 
         var result = new SeasonGetOneResponse(
+            season.Id,
+            season.Title ?? string.Empty,
+            season.Icon ?? string.Empty,
             season.Description ?? string.Empty,
             [.. season.Episodes
                 .OrderBy(episode => episode.EpisodeNumber)

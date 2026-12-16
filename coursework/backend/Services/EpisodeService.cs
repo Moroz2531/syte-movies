@@ -19,7 +19,11 @@ public class EpisodeService(
             return Result<EpisodeGetOneResponse>.Failure("episode not found");
 
         return Result<EpisodeGetOneResponse>.Success(
-            new EpisodeGetOneResponse(episode.Title, episode.Description, episode.Video));
+            new EpisodeGetOneResponse(
+                episode.Id,
+                episode.Title,
+                episode.Description ?? string.Empty,
+                episode.Video ?? string.Empty));
     }
 
     public async Task<Result<int>> CreateEpisodeAsync(CreateEpisodeRequest req, CancellationToken ct)

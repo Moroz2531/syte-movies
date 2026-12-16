@@ -2,18 +2,18 @@ using backend.Models;
 
 namespace backend.DTOs;
 
-public record SeasonResponse(int Id, int SeasonNumber, string Name);
+public record MovieGetAllResponse(int Id, string Title, string Poster);
 
-public record MovieGetResponse(int Id, string Name);
+public record MovieGetOneResponse(int Id, string Title, string Poster, string Description, string Video);
 
-public record EpisodeGetOneResponse(string Title, string? Description, string? Video);
+public record EpisodeGetOneResponse(int Id, string Title, string Description, string Video);
 
-public record EpisodeGetAllResponse(int Id, string Name);
+public record EpisodeGetAllResponse(int Id, string Title);
 
-public record SeasonGetOneResponse(string Description, List<EpisodeGetAllResponse> Episodes);
+public record SeasonGetOneResponse(int Id, string Title, string Poster, string Description, List<EpisodeGetAllResponse> Episodes);
 
-public record SerialGetAllResponse(int Id, string Name);
+public record SerialGetAllResponse(int Id, string Title, string Poster);
 
-public record SeasonGetAllResponse(int Id, string Name);
+public record SeasonGetAllResponse(int Id, string Title);
 
-public record SerialGetOneResponse(string Description, List<SeasonGetAllResponse> Seasons);
+public record SerialGetOneResponse(int Id, string Title, string Poster, string Description, List<SeasonGetAllResponse> Seasons);

@@ -9,7 +9,7 @@ namespace backend.Controllers;
 public class MoviesController(IMovieService movieService) : ControllerBase
 {
     [HttpGet()]
-    public async Task<ActionResult<List<MovieGetResponse>>> GetAll(CancellationToken ct)
+    public async Task<ActionResult<List<MovieGetAllResponse>>> GetAll(CancellationToken ct)
     {
         var result = await movieService.GetAll(ct);
 
@@ -17,7 +17,7 @@ public class MoviesController(IMovieService movieService) : ControllerBase
     }
 
     [HttpGet("{id:int}")]
-    public async Task<ActionResult<MovieGetResponse>> GetById(int id, CancellationToken ct)
+    public async Task<ActionResult<MovieGetOneResponse>> GetById(int id, CancellationToken ct)
     {
         var result = await movieService.GetById(id, ct);
 
