@@ -3,6 +3,7 @@ import { Header } from '@/widgets/header'
 import { MediaSection } from '@/widgets/media-section'
 import { useMedia } from '@/shared/hooks'
 import { navigate } from '@/app/Router'
+import { isAdmin } from '@/shared/lib/auth'
 
 const filterItems = (items, query) => {
   const q = query.trim().toLowerCase()
@@ -15,6 +16,7 @@ const MainPage = () => {
   const [search, setSearch] = useState('')
   const movies = useMedia('movie')
   const series = useMedia('series')
+  const admin = isAdmin()
 
   const filteredMovies = filterItems(movies.items, search)
   const filteredSeries = filterItems(series.items, search)
@@ -29,9 +31,16 @@ const MainPage = () => {
   }
 
   return (
-    <div className="min-h-screen bg-neutral-950 text-white">
+    <div>
       <Header search={search} onSearchChange={setSearch} />
-      <main className="max-w-6xl mx-auto px-4 py-6">
+      <main>
+        {admin ? (
+          <div>
+            <button type="button" onClick={() => navigate('/admin/movie/new')}>+ Фильм</button>
+            <button type="button" onClick={() => navigate('/admin/serial/new')}>+ Сериал</button>
+          </div>
+        ) : null}
+
         <MediaSection
           id="series"
           title="Сериалы"

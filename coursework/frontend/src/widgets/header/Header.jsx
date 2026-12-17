@@ -1,4 +1,6 @@
 import { SearchMedia } from '@/features/search-media'
+import { navigate } from '@/app/Router'
+import { clearAuth, getUser } from '@/shared/lib/auth'
 
 const Header = (props) => {
   const { 
@@ -6,15 +8,29 @@ const Header = (props) => {
     onSearchChange 
   } = props
 
+  const user = getUser()
+
+  const handleLogout = () => {
+    clearAuth()
+    navigate('/login')
+  }
+
   return (
-    <header className="border-b border-neutral-800">
-      <div className="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
-        <div className="text-white text-lg font-semibold">Кино</div>
-        <nav className="flex items-center gap-4 text-neutral-300">
-          <a href="#series" className="hover:text-white">Сериалы</a>
-          <a href="#movies" className="hover:text-white">Фильмы</a>
+    <header>
+      <div>
+        <button type="button" onClick={() => navigate('/')}>Кино</button>
+        <nav>
+          <a href="#series">Сериалы</a>
+          <a href="#movies">Фильмы</a>
         </nav>
-        <SearchMedia value={search} onChange={onSearchChange} placeholder="Поиск по названию" />
+        <div>
+          <SearchMedia value={search} onChange={onSearchChange} placeholder="Поиск по названию" />
+          {user ? (
+            <button type="button" onClick={handleLogout}>Выйти</button>
+          ) : (
+            <button type="button" onClick={() => navigate('/login')}>Войти</button>
+          )}
+        </div>
       </div>
     </header>
   )

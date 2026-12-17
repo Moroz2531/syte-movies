@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { getEpisodeById } from '@/shared/api/media-api'
-import { goBack } from '@/app/Router'
+import { goBack, navigate } from '@/app/Router'
+import { isAdmin } from '@/shared/lib/auth'
 
 const EpisodePage = (props) => {
   const { params } = props
@@ -8,6 +9,7 @@ const EpisodePage = (props) => {
   const [item, setItem] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(false)
+  const admin = isAdmin()
 
   useEffect(() => {
     getEpisodeById(params.id)
@@ -17,27 +19,29 @@ const EpisodePage = (props) => {
   }, [params.id])
 
   if (loading)
-    return <div className="p-4 text-neutral-400">Загрузка...</div>
+    return <div>Загрузка...</div>
 
   if (error || !item)
-    return <div className="p-4 text-neutral-400">Не удалось загрузить эпизод</div>
+    return <div>Не удалось загрузить эпизод</div>
 
   return (
-    <div className="max-w-5xl mx-auto px-4 py-6">
-      <button
-        type="button"
-        onClick={() => goBack('/')}
-        className="text-neutral-300 mb-4 hover:text-white">
-        Назад
-      </button>
+    <div>
+      <div>
+        <button type="button" onClick={() => goBack('/')}>Назад</button>
+        {admin ? (
+          <button type="button" onClick={() => navigate(`/admin/episode/${item.id}/edit`)}>
+            Редактировать
+          </button>
+        ) : null}
+      </div>
 
-      <h1 className="text-2xl font-semibold mb-3">{item.title || `Эпизод ${item.id}`}</h1>
+      <h1>{item.title || `Эпизод ${item.id}`}</h1>
 
-      <p className="text-neutral-300 mb-4">{item.description || 'Описание отсутствует'}</p>
+      <p>{item.description || 'Описание отсутствует'}</p>
       {item.video ? (
-        <video controls src={item.video} className="w-full max-w-4xl bg-black rounded" />
+        <video controls src={item.video} />
       ) : (
-        <p className="text-neutral-400">Видео отсутствует</p>
+        <p>Видео отсутствует</p>
       )}
     </div>
   )
