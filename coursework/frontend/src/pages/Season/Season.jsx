@@ -63,7 +63,9 @@ const SeasonPage = (props) => {
 
       <div className={gridClassName}>
         <div className={posterClassName}>
-          {item.poster ? <img src={item.poster} alt={item.title} className={imageClassName} /> : null}
+          {item.poster 
+            ? <img src={item.poster} alt={item.title} className={imageClassName} /> 
+            : null}
         </div>
         <div>
           <h1 className={titleClassName}>{item.title || `Сезон ${item.id}`}</h1>

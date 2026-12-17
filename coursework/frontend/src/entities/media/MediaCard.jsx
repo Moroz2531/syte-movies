@@ -19,7 +19,7 @@ const MediaCard = (props) => {
 
   const posterClassName = 'bg-neutral-800 aspect-2/3'
   const imageClassName = 'w-full h-full object-cover'
-  const emptyPosterClassName = 'h-full flex items-center justify-center text-sm text-neutral-400'
+  const emptyPosterClassName = 'h-full flex items-center justify-center text-neutral-400'
   const headerClassName = 'flex items-start justify-between gap-2'
   const titleClassName = 'text-sm text-white leading-tight'
   const metaClassName = 'text-xs text-neutral-400 mt-1'
@@ -43,7 +43,9 @@ const MediaCard = (props) => {
       <div className="p-3">
         <div className={headerClassName}>
           <h3 className={titleClassName}>{media.title}</h3>
-          {actions ? <div className="shrink-0" onClick={(e) => e.stopPropagation()}>{actions}</div> : null}
+          {actions 
+            ? <div className="shrink-0" onClick={(e) => e.stopPropagation()}>{actions}</div> 
+            : null}
         </div>
         <p className={metaClassName}>{media.type === 'movie' ? 'Фильм' : 'Сериал'}</p>
       </div>

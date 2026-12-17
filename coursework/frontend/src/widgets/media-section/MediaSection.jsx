@@ -48,7 +48,10 @@ const  MediaSection = (props) => {
     <section id={id} className="mb-10">
       <SectionTitle title={title} />
       {items.length === 0 ? (
-        <EmptyState title={titleNotLoading.notFound} description={descriptionNotLoading.notFound} />
+        <EmptyState 
+          title={titleNotLoading.notFound} 
+          description={descriptionNotLoading.notFound} 
+        />
       ) : (
         <div className={gridClassName}>
           {items.map((item) => (

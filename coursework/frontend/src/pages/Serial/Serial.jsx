@@ -64,7 +64,9 @@ const SerialPage = (props) => {
 
       <div className={gridClassName}>
         <div className={posterClassName}>
-          {item.poster ? <img src={item.poster} alt={item.title} className={imageClassName} /> : null}
+          {item.poster 
+            ? <img src={item.poster} alt={item.title} className={imageClassName} /> 
+            : null}
         </div>
         <div>
           <h1 className={titleClassName}>{item.title}</h1>

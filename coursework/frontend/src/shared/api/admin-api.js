@@ -1,88 +1,87 @@
 import { apiDelete, apiPostForm, apiPutForm } from './client'
 
-export const createMovie = async (data) => {
+const appendField = (form, key, value, transform, required = false) => {
+  const isEmpty = value === undefined || value === null || value === ''
+  if (isEmpty && !required) return
+  if (value === undefined || value === null) return
+  form.append(key, transform ? transform(value) : value)
+}
+
+const buildForm = (fields) => {
   const form = new FormData()
-  form.append('title', data.title)
-  form.append('poster', data.poster)
-  form.append('description', data.description)
-  if (data.video) {
-    form.append('video', data.video)
+  for (const [key, value, transform, required] of fields) {
+    appendField(form, key, value, transform, required)
   }
-  return apiPostForm('/api/movies/new', form)
+  return form
 }
 
-export const uploadMovieVideo = async (id, video) => {
-  const form = new FormData()
-  form.append('video', video)
-  return apiPutForm(`/api/movies/${id}/change`, form)
-}
+const asString = (value) => String(value)
 
-export const deleteMovie = async (id) => {
-  return apiDelete(`/api/movies/delete/${id}`)
-}
+export const createMovie = (data) =>
+  apiPostForm('/api/movies/new', buildForm([
+    ['title', data.title, null, true],
+    ['poster', data.poster, null, true],
+    ['description', data.description, null, true],
+    ['video', data.video],
+  ]))
 
-export const createSerial = async (data) => {
-  const form = new FormData()
-  form.append('title', data.title)
-  form.append('poster', data.poster)
-  form.append('description', data.description)
-  return apiPostForm('/api/serials/new', form)
-}
+export const uploadMovieVideo = (id, video) =>
+  apiPutForm(`/api/movies/${id}/change`, buildForm([
+    ['video', video, null, true],
+  ]))
 
-export const updateSerial = async (id, data) => {
-  const form = new FormData()
-  if (data.title) form.append('title', data.title)
-  if (data.poster) form.append('poster', data.poster)
-  if (data.description) form.append('description', data.description)
-  return apiPutForm(`/api/serials/change/${id}`, form)
-}
+export const deleteMovie = (id) => apiDelete(`/api/movies/delete/${id}`)
 
-export const deleteSerial = async (id) => {
-  return apiDelete(`/api/serials/delete/${id}`)
-}
+export const createSerial = (data) =>
+  apiPostForm('/api/serials/new', buildForm([
+    ['title', data.title, null, true],
+    ['poster', data.poster, null, true],
+    ['description', data.description, null, true],
+  ]))
 
-export const createSeason = async (data) => {
-  const form = new FormData()
-  form.append('serialId', String(data.serialId))
-  form.append('seasonNumber', String(data.seasonNumber))
-  if (data.title) form.append('title', data.title)
-  if (data.icon) form.append('icon', data.icon)
-  if (data.description) form.append('description', data.description)
-  return apiPostForm('/api/season/new', form)
-}
+export const updateSerial = (id, data) =>
+  apiPutForm(`/api/serials/change/${id}`, buildForm([
+    ['title', data.title],
+    ['poster', data.poster],
+    ['description', data.description],
+  ]))
 
-export const updateSeason = async (id, data) => {
-  const form = new FormData()
-  if (data.seasonNumber) form.append('seasonNumber', String(data.seasonNumber))
-  if (data.title) form.append('title', data.title)
-  if (data.poster) form.append('poster', data.poster)
-  if (data.description) form.append('description', data.description)
-  return apiPutForm(`/api/season/change/${id}`, form)
-}
+export const deleteSerial = (id) => apiDelete(`/api/serials/delete/${id}`)
 
-export const deleteSeason = async (id) => {
-  return apiDelete(`/api/season/delete/${id}`)
-}
+export const createSeason = (data) =>
+  apiPostForm('/api/season/new', buildForm([
+    ['serialId', data.serialId, asString, true],
+    ['seasonNumber', data.seasonNumber, asString, true],
+    ['title', data.title],
+    ['icon', data.icon],
+    ['description', data.description],
+  ]))
 
-export const createEpisode = async (data) => {
-  const form = new FormData()
-  form.append('seasonId', String(data.seasonId))
-  form.append('episodeNumber', String(data.episodeNumber))
-  form.append('title', data.title)
-  if (data.description) form.append('description', data.description)
-  if (data.video) form.append('video', data.video)
-  return apiPostForm('/api/episode/new', form)
-}
+export const updateSeason = (id, data) =>
+  apiPutForm(`/api/season/change/${id}`, buildForm([
+    ['seasonNumber', data.seasonNumber, asString],
+    ['title', data.title],
+    ['poster', data.poster],
+    ['description', data.description],
+  ]))
 
-export const updateEpisode = async (id, data) => {
-  const form = new FormData()
-  if (data.episodeNumber) form.append('episodeNumber', String(data.episodeNumber))
-  if (data.title) form.append('title', data.title)
-  if (data.description) form.append('description', data.description)
-  if (data.video) form.append('video', data.video)
-  return apiPutForm(`/api/episode/change/${id}`, form)
-}
+export const deleteSeason = (id) => apiDelete(`/api/season/delete/${id}`)
 
-export const deleteEpisode = async (id) => {
-  return apiDelete(`/api/episode/delete/${id}`)
-}
+export const createEpisode = (data) =>
+  apiPostForm('/api/episode/new', buildForm([
+    ['seasonId', data.seasonId, asString, true],
+    ['episodeNumber', data.episodeNumber, asString, true],
+    ['title', data.title, null, true],
+    ['description', data.description],
+    ['video', data.video],
+  ]))
+
+export const updateEpisode = (id, data) =>
+  apiPutForm(`/api/episode/change/${id}`, buildForm([
+    ['episodeNumber', data.episodeNumber, asString],
+    ['title', data.title],
+    ['description', data.description],
+    ['video', data.video],
+  ]))
+
+export const deleteEpisode = (id) => apiDelete(`/api/episode/delete/${id}`)

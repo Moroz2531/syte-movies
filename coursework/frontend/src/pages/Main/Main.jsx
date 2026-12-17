@@ -41,10 +41,18 @@ const MainPage = () => {
       <main className={mainClassName}>
         {admin ? (
           <div className={actionsClassName}>
-            <button type="button" onClick={() => navigate('/admin/movie/new')} className={actionButtonClassName}>
+            <button 
+              type="button" 
+              onClick={() => navigate('/admin/movie/new')} 
+              className={actionButtonClassName}
+            >
               + Фильм
             </button>
-            <button type="button" onClick={() => navigate('/admin/serial/new')} className={actionButtonClassName}>
+            <button 
+              type="button" 
+              onClick={() => navigate('/admin/serial/new')} 
+              className={actionButtonClassName}
+            >
               + Сериал
             </button>
           </div>
