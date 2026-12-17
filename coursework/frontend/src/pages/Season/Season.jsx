@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { getSeasonById } from '@/shared/api/media-api'
-import { goBack, navigate } from '@/app/Router'
+import { goBack, navigate } from '@/app/navigation'
 import { isAdmin } from '@/shared/lib/auth'
 
 const SeasonPage = (props) => {
@@ -18,6 +18,8 @@ const SeasonPage = (props) => {
       .finally(() => { setLoading(false) })
   }, [params.id])
 
+  const messageClassName = 'p-4 text-neutral-400'
+
   if (loading)
     return <div className={messageClassName}>Загрузка...</div>
 
@@ -25,7 +27,6 @@ const SeasonPage = (props) => {
     return <div className={messageClassName}>Не удалось загрузить сезон</div>
 
   const containerClassName = 'max-w-5xl mx-auto px-4 py-6'
-  const messageClassName = 'p-4 text-neutral-400'
   const toolbarClassName = 'flex items-center justify-between mb-4'
   const backClassName = 'text-neutral-300 hover:text-white'
   const adminButtonClassName = 'text-sm px-3 py-2 bg-neutral-800 rounded hover:bg-neutral-700'

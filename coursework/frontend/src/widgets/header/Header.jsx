@@ -1,5 +1,5 @@
 import { SearchMedia } from '@/features/search-media'
-import { navigate } from '@/app/Router'
+import { navigate } from '@/app/navigation'
 import { clearAuth, getUser } from '@/shared/lib/auth'
 
 const Header = (props) => {

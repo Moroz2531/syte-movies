@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Header } from '@/widgets/header'
 import { MediaSection } from '@/widgets/media-section'
 import { useMedia } from '@/shared/hooks'
-import { navigate } from '@/app/Router'
+import { navigate } from '@/app/navigation'
 import { isAdmin } from '@/shared/lib/auth'
 
 const filterItems = (items, query) => {

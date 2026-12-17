@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { getMovieById } from '@/shared/api/media-api'
 import { uploadMovieVideo, deleteMovie } from '@/shared/api/admin-api'
-import { navigate } from '@/app/Router'
+import { navigate } from '@/app/navigation'
 import { AdminPageLayout, FileField } from '@/shared/ui'
 
 const AdminMovieEditPage = (props) => {

@@ -1,4 +1,4 @@
-import { goBack } from '@/app/Router'
+import { goBack } from '@/app/navigation'
 import AdminOnly from './AdminOnly'
 
 const AdminPageLayout = (props) => {

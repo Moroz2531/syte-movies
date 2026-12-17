@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { getSeasonById } from '@/shared/api/media-api'
 import { updateSeason, deleteSeason } from '@/shared/api/admin-api'
-import { navigate } from '@/app/Router'
+import { navigate } from '@/app/navigation'
 import { AdminPageLayout, FileField, TextField } from '@/shared/ui'
 
 const AdminSeasonEditPage = (props) => {

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { createSeason } from '@/shared/api/admin-api'
-import { navigate } from '@/app/Router'
+import { navigate } from '@/app/navigation'
 import { AdminPageLayout, FileField, TextField } from '@/shared/ui'
 
 const AdminSeasonNewPage = (props) => {

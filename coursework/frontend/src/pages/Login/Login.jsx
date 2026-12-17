@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { login } from '@/shared/api/auth-api'
 import { setAuth } from '@/shared/lib/auth'
-import { navigate } from '@/app/Router'
+import { navigate } from '@/app/navigation'
 import { AuthPageLayout, TextField } from '@/shared/ui'
 
 const LoginPage = () => {

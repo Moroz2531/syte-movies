@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { getSerialById } from '@/shared/api/media-api'
 import { updateSerial, deleteSerial } from '@/shared/api/admin-api'
-import { navigate } from '@/app/Router'
+import { navigate } from '@/app/navigation'
 import { AdminPageLayout, FileField, TextField } from '@/shared/ui'
 
 const AdminSerialEditPage = (props) => {

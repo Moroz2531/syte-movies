@@ -1,5 +1,5 @@
 import { isAdmin } from '@/shared/lib/auth'
-import { navigate } from '@/app/Router'
+import { navigate } from '@/app/navigation'
 
 const AdminOnly = (props) => {
   const { children } = props
