@@ -3,6 +3,7 @@ using backend.DTOs;
 using backend.Models;
 using backend.Services;
 using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace backend.Controllers;
@@ -30,6 +31,7 @@ public class SerialsController(ISerialService serialService) : ControllerBase
         return Ok(result.Value);
     }
 
+    [Authorize(Policy = "AdminOnly")]
     [HttpPost("new")]
     [Consumes("multipart/form-data")]
     public async Task<IActionResult> CreateSerial([FromForm] CreateSerialRequest req, CancellationToken ct)
@@ -42,6 +44,7 @@ public class SerialsController(ISerialService serialService) : ControllerBase
         return Ok();
     }
 
+    [Authorize(Policy = "AdminOnly")]
     [HttpPut("change/{id:int}")]
     [Consumes("multipart/form-data")]
     public async Task<IActionResult> UpdateInfoSerial(int id, [FromForm] UpdateInfoSerialRequest req, CancellationToken ct)
@@ -54,6 +57,7 @@ public class SerialsController(ISerialService serialService) : ControllerBase
         return Ok();
     }
 
+    [Authorize(Policy = "AdminOnly")]
     [HttpDelete("delete/{id:int}")]
     public async Task<IActionResult> DeleteSerial(int id, CancellationToken ct)
     {

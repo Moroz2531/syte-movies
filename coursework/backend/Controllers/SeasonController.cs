@@ -1,5 +1,6 @@
 using backend.DTOs;
 using backend.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace backend.Controllers;
@@ -19,6 +20,7 @@ public class SeasonController(ISeasonService seasonService) : ControllerBase
         return Ok(result.Value);
     }
 
+    [Authorize(Policy = "AdminOnly")]
     [HttpPost("new")]
     [Consumes("multipart/form-data")]
     public async Task<ActionResult<int>> Create([FromForm] CreateSeasonRequest req, CancellationToken ct)
@@ -37,6 +39,7 @@ public class SeasonController(ISeasonService seasonService) : ControllerBase
         return Ok(result.Value);
     }
 
+    [Authorize(Policy = "AdminOnly")]
     [HttpPut("change/{id:int}")]
     [Consumes("multipart/form-data")]
     public async Task<IActionResult> Update(int id, [FromForm] UpdateInfoSeasonRequest req, CancellationToken ct)
@@ -49,6 +52,7 @@ public class SeasonController(ISeasonService seasonService) : ControllerBase
         return NoContent();
     }
 
+    [Authorize(Policy = "AdminOnly")]
     [HttpDelete("delete/{id:int}")]
     public async Task<IActionResult> Delete(int id, CancellationToken ct)
     {

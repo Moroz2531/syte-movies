@@ -1,6 +1,7 @@
 using backend.DTOs;
 using backend.Models;
 using backend.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace backend.Controllers;
@@ -9,6 +10,7 @@ namespace backend.Controllers;
 [Route("api/movies")]
 public class FilesController(IFileStorageService storage) : ControllerBase
 {
+    [Authorize(Policy = "AdminOnly")]
     [HttpPost("upload")]
     [Consumes("multipart/form-data")]
     [DisableRequestSizeLimit]
@@ -48,6 +50,7 @@ public class FilesController(IFileStorageService storage) : ControllerBase
         return File(memoryStream, "application/octet-stream", fileName);
     }
 
+    [Authorize(Policy = "AdminOnly")]
     [HttpDelete("{*objectName}")]
     public async Task<IActionResult> Delete(string objectName, CancellationToken ct)
     {

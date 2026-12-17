@@ -1,5 +1,6 @@
 using backend.DTOs;
 using backend.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace backend.Controllers;
@@ -28,6 +29,7 @@ public class MoviesController(IMovieService movieService) : ControllerBase
     }
 
     [HttpPost("new")]
+    [Authorize(Policy = "AdminOnly")]
     [Consumes("multipart/form-data")]
     [DisableRequestSizeLimit]
     [RequestFormLimits(MultipartBodyLengthLimit = long.MaxValue)]
@@ -45,6 +47,7 @@ public class MoviesController(IMovieService movieService) : ControllerBase
     }
 
     [HttpPut("{id:int}/change")]
+    [Authorize(Policy = "AdminOnly")]
     [Consumes("multipart/form-data")]
     [DisableRequestSizeLimit]
     [RequestFormLimits(MultipartBodyLengthLimit = long.MaxValue)]
@@ -62,6 +65,7 @@ public class MoviesController(IMovieService movieService) : ControllerBase
     }
 
     [HttpDelete("delete/{id:int}")]
+    [Authorize(Policy = "AdminOnly")]
     public async Task<IActionResult> DeleteMovie(int id, CancellationToken ct)
     {
         await movieService.DeleteMovie(id, ct);
