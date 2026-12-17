@@ -40,14 +40,25 @@ public class FilesController(IFileStorageService storage) : ControllerBase
         return Ok(new { Url = url });
     }
 
+    [HttpGet("file/{*objectName}")]
+    public async Task<IActionResult> GetFile(string objectName, CancellationToken ct)
+    {
+        objectName = Uri.UnescapeDataString(objectName);
+        var stream = await storage.DownloadFileAsync(objectName, ct);
+        var contentType = GetContentType(objectName);
+
+        return File(stream, contentType, enableRangeProcessing: true);
+    }
+
     [HttpGet("download/{*objectName}")]
     public async Task<IActionResult> DownloadText(string objectName, CancellationToken ct)
     {
         objectName = Uri.UnescapeDataString(objectName);
         var memoryStream = await storage.DownloadFileAsync(objectName, ct);
         var fileName = Path.GetFileName(objectName);
-        
-        return File(memoryStream, "application/octet-stream", fileName);
+        var contentType = GetContentType(objectName);
+
+        return File(memoryStream, contentType, fileName);
     }
 
     [Authorize(Policy = "AdminOnly")]
@@ -57,5 +68,19 @@ public class FilesController(IFileStorageService storage) : ControllerBase
         objectName = Uri.UnescapeDataString(objectName);
         await storage.DeleteFileAsync(objectName, ct);
         return NoContent();
+    }
+
+    private static string GetContentType(string objectName)
+    {
+        var ext = Path.GetExtension(objectName).ToLowerInvariant();
+        return ext switch
+        {
+            ".png" => "image/png",
+            ".webp" => "image/webp",
+            ".mp4" => "video/mp4",
+            ".webm" => "video/webm",
+            ".txt" => "text/plain; charset=utf-8",
+            _ => "application/octet-stream"
+        };
     }
 }

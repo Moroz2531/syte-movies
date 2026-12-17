@@ -82,5 +82,9 @@ export const apiDelete = async (path) => {
 export const fileUrl = (objectName) => {
   if (!objectName)
     return ''
-  return `${BASE_URL}/api/movies/download/${encodeURIComponent(objectName)}`
+
+  return `${BASE_URL}/api/movies/file/${objectName
+    .split('/')
+    .map(encodeURIComponent)
+    .join('/')}`
 }
