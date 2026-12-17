@@ -19,29 +19,48 @@ const EpisodePage = (props) => {
   }, [params.id])
 
   if (loading)
-    return <div>Загрузка...</div>
+    return <div className={messageClassName}>Загрузка...</div>
 
   if (error || !item)
-    return <div>Не удалось загрузить эпизод</div>
+    return <div className={messageClassName}>Не удалось загрузить эпизод</div>
+
+  const containerClassName = 'max-w-5xl mx-auto px-4 py-6'
+  const messageClassName = 'p-4 text-neutral-400'
+  const toolbarClassName = 'flex items-center justify-between mb-4'
+  const backClassName = 'text-neutral-300 hover:text-white'
+  const adminButtonClassName = 'text-sm px-3 py-2 bg-neutral-800 rounded hover:bg-neutral-700'
+  const titleClassName = 'text-2xl font-semibold mb-3'
+  const descriptionClassName = 'text-neutral-300 mb-4'
+  const videoClassName = 'w-full max-w-4xl bg-black rounded'
+  const emptyClassName = 'text-neutral-400'
 
   return (
-    <div>
-      <div>
-        <button type="button" onClick={() => goBack('/')}>Назад</button>
+    <div className={containerClassName}>
+      <div className={toolbarClassName}>
+        <button
+          type="button"
+          onClick={() => goBack('/')}
+          className={backClassName}>
+          Назад
+        </button>
         {admin ? (
-          <button type="button" onClick={() => navigate(`/admin/episode/${item.id}/edit`)}>
+          <button
+            type="button"
+            onClick={() => navigate(`/admin/episode/${item.id}/edit`)}
+            className={adminButtonClassName}
+          >
             Редактировать
           </button>
         ) : null}
       </div>
 
-      <h1>{item.title || `Эпизод ${item.id}`}</h1>
+      <h1 className={titleClassName}>{item.title || `Эпизод ${item.id}`}</h1>
 
-      <p>{item.description || 'Описание отсутствует'}</p>
+      <p className={descriptionClassName}>{item.description || 'Описание отсутствует'}</p>
       {item.video ? (
-        <video controls src={item.video} />
+        <video controls src={item.video} className={videoClassName} />
       ) : (
-        <p>Видео отсутствует</p>
+        <p className={emptyClassName}>Видео отсутствует</p>
       )}
     </div>
   )

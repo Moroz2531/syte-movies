@@ -13,15 +13,17 @@ function SearchMedia(props) {
     if (e.key === 'Enter' && onSubmit) onSubmit(value)
   }
 
+  const inputClassName = 'bg-neutral-800 text-white text-sm px-3 py-2 rounded w-56 outline-none'
+
   return (
-    <div className="flex items-center gap-2">
+    <div className='flex items-center gap-2'>
       <input
         type="text"
         value={value}
         onChange={handleChange}
         onKeyDown={handleKeyDown}
         placeholder={placeholder}
-        className="bg-neutral-800 text-white text-sm px-3 py-2 rounded w-56 outline-none"
+        className={inputClassName}
         aria-label="Поиск"
       />
       {value ? (

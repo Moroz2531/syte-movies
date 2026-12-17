@@ -42,13 +42,15 @@ const  MediaSection = (props) => {
     )
   }
 
+  const gridClassName = 'grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4'
+
   return (
     <section id={id} className="mb-10">
       <SectionTitle title={title} />
       {items.length === 0 ? (
         <EmptyState title={titleNotLoading.notFound} description={descriptionNotLoading.notFound} />
       ) : (
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4">
+        <div className={gridClassName}>
           {items.map((item) => (
             <MediaCard
               key={`${item.type}-${item.id}`}

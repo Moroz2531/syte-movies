@@ -25,18 +25,27 @@ const RegisterPage = () => {
     }
   }
 
-  return (
-    <div className="center">
-      <form onSubmit={handleSubmit}>
-        <h1>Регистрация</h1>
+  const pageClassName = 'min-h-screen bg-neutral-950 text-white flex items-center justify-center px-4'
+  const formClassName = 'w-full max-w-sm bg-neutral-900 p-6 rounded space-y-4'
+  const titleClassName = 'text-xl font-semibold'
+  const errorClassName = 'text-red-400 text-sm'
+  const inputClassName = 'w-full bg-neutral-800 px-3 py-2 rounded outline-none'
+  const submitClassName = 'w-full bg-white text-black py-2 rounded disabled:opacity-50'
+  const linkClassName = 'w-full text-neutral-300 hover:text-white text-sm'
 
-        {error ? <p>{error}</p> : null}
+  return (
+    <div className={pageClassName}>
+      <form onSubmit={handleSubmit} className={formClassName}>
+        <h1 className={titleClassName}>Регистрация</h1>
+
+        {error ? <p className={errorClassName}>{error}</p> : null}
 
         <input
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="Email"
+          className={inputClassName}
           required
         />
 
@@ -45,15 +54,16 @@ const RegisterPage = () => {
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           placeholder="Пароль"
+          className={inputClassName}
           required
         />
 
-        <button type="submit" disabled={loading}>
+        <button type="submit" disabled={loading} className={submitClassName}>
           {loading ? 'Создание...' : 'Зарегистрироваться'}
         </button>
 
-        <button type="button" onClick={() => navigate('/login')}>
-          Войти
+        <button type="button" onClick={() => navigate('/login')} className={linkClassName}>
+          Уже есть аккаунт? Войти
         </button>
       </form>
     </div>

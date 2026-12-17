@@ -16,7 +16,7 @@ import AdminEpisodeEditPage from '@/pages/AdminEpisodeEdit'
 import Router from './Router'
 
 const NotFoundPage = () => {
-  return <div className="p-4 text-neutral-400">Страница не найдена</div>
+  return <div className='p-4 text-neutral-400'>Страница не найдена</div>
 }
 
 const App = () => {
@@ -40,7 +40,7 @@ const App = () => {
   }
 
   return (
-    <div className="min-h-screen bg-neutral-950 text-white">
+    <div className='min-h-screen bg-neutral-950 text-white'>
       <Router routes={routes} />
     </div>
   )

@@ -30,14 +30,23 @@ const MainPage = () => {
     navigate(`/serial/${item.id}`)
   }
 
+  const pageClassName = 'min-h-screen bg-neutral-950 text-white'
+  const mainClassName = 'max-w-6xl mx-auto px-4 py-6'
+  const actionsClassName = 'mb-6 flex gap-3'
+  const actionButtonClassName = 'px-3 py-2 bg-neutral-800 rounded hover:bg-neutral-700 text-sm'
+
   return (
-    <div>
+    <div className={pageClassName}>
       <Header search={search} onSearchChange={setSearch} />
-      <main>
+      <main className={mainClassName}>
         {admin ? (
-          <div>
-            <button type="button" onClick={() => navigate('/admin/movie/new')}>+ Фильм</button>
-            <button type="button" onClick={() => navigate('/admin/serial/new')}>+ Сериал</button>
+          <div className={actionsClassName}>
+            <button type="button" onClick={() => navigate('/admin/movie/new')} className={actionButtonClassName}>
+              + Фильм
+            </button>
+            <button type="button" onClick={() => navigate('/admin/serial/new')} className={actionButtonClassName}>
+              + Сериал
+            </button>
           </div>
         ) : null}
 
