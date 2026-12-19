@@ -48,7 +48,7 @@ const AdminMovieEditPage = (props) => {
   }
 
   const submitClassName = 'w-full bg-white text-black py-2 rounded disabled:opacity-50'
-  const deleteClassName = 'w-full bg-red-600 text-white py-2 rounded disabled:opacity-50'
+  const deleteClassName = 'w-full hover:bg-red-600 text-white py-2 rounded disabled:opacity-50'
   const metaClassName = 'text-neutral-300'
 
   return (
