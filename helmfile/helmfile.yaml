@@ -1,0 +1,5 @@
+# Helmfile configuration
+# Documentation: https://helmfile.readthedocs.io/
+
+helmfiles: 
+    - services/web/helmfile.yaml

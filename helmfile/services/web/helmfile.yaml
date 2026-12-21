@@ -1,0 +1,12 @@
+# Helmfile configuration
+# Documentation: https://helmfile.readthedocs.io/
+
+releases:
+  - name: web
+    namespace: iv323
+    chart: my-charts/service-a
+    values:
+      - values.yaml
+      # Значения из окружения имеют более высокий приоритет
+      - {{ .Environment.Name }}.yaml
+      
